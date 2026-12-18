@@ -26,16 +26,24 @@ export const content = {
         'for robots that act.',
       ],
       focus:
-        'Undergraduate in Intelligent Perception Engineering at Shanghai Jiao Tong University and Environment Reasoning R&D Intern at ABB Robotics. Working across 3D scene representation, Real2Sim simulation agents, and vision-language-action robot systems.',
+        'Undergraduate in Intelligent Perception Engineering at Shanghai Jiao Tong University and Environment Reasoning R&D Intern at ABB Robotics. Working across 3D scene representation, Real2Sim simulation agents, and vision-language-action transfer & evaluation.',
       primaryCta: 'Selected Work',
       secondaryCta: 'Experience',
+      paperCta: 'CCC 2027 Paper (.io)',
       cvCta: 'CV (PDF)',
       githubCta: 'GitHub',
+      pagesCta: 'Pages Hub',
       easterEggCta: 'Easter Egg',
       highlights: [
         ['Current', 'Environment Reasoning R&D Intern · ABB Robotics'],
-        ['Recent', 'Ant LingBot Embodied AI Challenge · 6th / 1,855 Prelim · Finals Excellence Award'],
-        ['Interests', '3D Vision · Affordance Reasoning · Real2Sim · VLA & World Models'],
+        [
+          'Manuscript',
+          'CCC 2027 Under Review · RoboTwin 2.0 VLA Audit (8,000 Rollouts)',
+          'https://alexdrives.github.io/robotwin-clean2clutter/',
+          'alexdrives.github.io/robotwin-clean2clutter/',
+        ],
+        ['Recent', 'Ant LingBot Challenge · 6th / 1,855 Prelim · Finals Excellence Award'],
+        ['Interests', '3D Vision · Spatial Reasoning · Real2Sim · Agentic Robotics'],
       ],
     },
     research: {
@@ -94,19 +102,38 @@ export const content = {
     },
     projects: {
       kicker: 'Selected Work / 03',
-      heading: 'Selected systems in embodied VLA, 3D representation, perception, and decision-making.',
+      heading: 'Manuscripts, open-source tools, and systems across VLA, 3D vision, and robotics.',
+      pagesHub: 'Project Pages Hub',
       github: '@AlexDrives on GitHub',
       items: [
+        {
+          title: 'From Clean Demos to Cluttered Scenes: Bimanual VLA Audit',
+          role: 'Team fbfyfbf · Manuscript Under Review (CCC 2027)',
+          date: 'Dec 2026',
+          tags: ['RoboTwin 2.0', 'LingBot-VLA 2.0 (6B)', 'Flow Matching', 'Eval Auditing'],
+          description:
+            'Formalized the 6B LingBot-VLA 2.0 closed-loop bimanual controller and benchmarked clean-only transfer across 8,000 RoboTwin 2.0 rollouts. Scene-locked pairing isolates a +7.21 pp Stage-2 C2R gain while exposing +6.73 pp 10-episode selection bias and 47.2% seed mismatch.',
+          metrics: ['82.22% C2C / 57.26% C2R retest', '8,000 local rollouts', '+7.21 pp Stage-2 C2R'],
+          url: 'https://alexdrives.github.io/robotwin-clean2clutter/',
+          links: [
+            { label: 'Project Page', url: 'https://alexdrives.github.io/robotwin-clean2clutter/' },
+            { label: 'Paper PDF', url: 'https://alexdrives.github.io/robotwin-clean2clutter/paper/main_control_8p_noauthor.pdf' },
+          ],
+          featured: true,
+        },
         {
           title: 'Ant LingBot Embodied AI Challenge',
           role: 'Team fbfyfbf · VLA Training, Data & Real-Robot Finals',
           date: 'Sep — Nov 2026',
           tags: ['LingBot-VLA 2.0 (6B)', 'Dual-Arm Manipulation', 'Real-Time Chunking', 'System-2 Harness'],
           description:
-            'Post-trained a 6B VLA across 50 bimanual tasks on RoboTwin 2.0 (AMD ROCm & Slurm), then competed in the 48-hour AgileX Cobot Magic real-robot finals—leading teleoperation and DAgger data pipelines, integrating async RTC inference, and co-developing a DeepSeek subtask harness for long-horizon tabletop cleanup.',
-          metrics: ['6th / 1,855 prelim (82.2% clean)', '646 real-robot demos in 48h', 'Finals Excellence Award'],
-          url: 'https://github.com/AlexDrives/lingbot-competiton-fbfyfbf',
-          featured: true,
+            'Post-trained a 6B VLA across 50 bimanual tasks on RoboTwin 2.0 (AMD ROCm & Slurm), then competed in the 48-hour AgileX Cobot Magic real-robot finals—leading teleoperation and DAgger data pipelines, integrating async RTC inference, and co-developing a DeepSeek subtask harness.',
+          metrics: ['6th / 1,855 prelim', '646 real-robot demos in 48h', 'Finals Excellence Award'],
+          url: 'https://alexdrives.github.io/robotwin-clean2clutter/',
+          links: [
+            { label: 'Project Page', url: 'https://alexdrives.github.io/robotwin-clean2clutter/' },
+            { label: 'Team Repo (Fork)', url: 'https://github.com/AlexDrives/lingbot-competiton-fbfyfbf' },
+          ],
         },
         {
           title: 'RNA 3D Structure Tokenization & Reconstruction',
@@ -117,6 +144,9 @@ export const content = {
             'Extended protein-oriented GCP-VQVAE to RNA 3D backbone tokenization and reconstruction—building a homology-aware RNAsolo / cd-hit-est to HDF5 pipeline, 6-angle RNA dihedral features, and an AlphaFold2-style IPA decoder trained with trajectory-level FAPE supervision.',
           metrics: ['1.08 Å coord MAE', '0.79 TM-score', 'c80 homology split'],
           url: 'https://github.com/AlexDrives/RNA-GCP-VQVAE',
+          links: [
+            { label: 'GitHub', url: 'https://github.com/AlexDrives/RNA-GCP-VQVAE' },
+          ],
         },
         {
           title: 'Autonomous Robotic Dice Stacking',
@@ -127,6 +157,9 @@ export const content = {
             'Engineered an end-to-end camera-to-suction-arm manipulation pipeline combining lens undistortion, dense multi-dice segmentation, and homography + quadratic-residual calibration across 450+ pixel-to-world coordinate pairs.',
           metrics: ['27 dice / single view', '0.740 mm mean error', '6 dice in 26s (#1 / 38)'],
           url: 'https://github.com/AlexDrives/Dice-detection-and-auto-stacking-with-OpenMV-and-OpenCV',
+          links: [
+            { label: 'GitHub', url: 'https://github.com/AlexDrives/Dice-detection-and-auto-stacking-with-OpenMV-and-OpenCV' },
+          ],
         },
         {
           title: 'Imperfect-Information Game Solving: RL vs. CFR',
@@ -137,6 +170,23 @@ export const content = {
             'Implemented a Kuhn Poker testbed in PyTorch to diagnose policy oscillation and exploitability collapse in naive self-play REINFORCE, benchmarking Nash convergence against Counterfactual Regret Minimization (CFR / CFR+) in OpenSpiel.',
           metrics: ['PyTorch REINFORCE', 'OpenSpiel CFR / CFR+', 'Exploitability analysis'],
           url: 'https://github.com/AlexDrives/kuhn_poker-exp',
+          links: [
+            { label: 'GitHub', url: 'https://github.com/AlexDrives/kuhn_poker-exp' },
+          ],
+        },
+        {
+          title: 'Hardware Hackathon Radar',
+          role: 'Open-Source Community Index · Robotics & Embodied HMI',
+          date: 'Dec 2026 — Present',
+          tags: ['Bilingual EN / 中文', 'Structured JSON', 'GitHub Pages', 'Agent-Friendly'],
+          description:
+            'Built a curated bilingual index and schema-verified JSON knowledge base tracking global hardware, robotics, and physical-computing hackathons—designed for both makers planning builds and AI research agents.',
+          metrics: ['33+ curated events', 'CI schema & URL checks', 'Live GitHub Pages'],
+          url: 'https://alexdrives.github.io/hardware-hackathon-radar/',
+          links: [
+            { label: 'Live App', url: 'https://alexdrives.github.io/hardware-hackathon-radar/' },
+            { label: 'GitHub', url: 'https://github.com/AlexDrives/hardware-hackathon-radar' },
+          ],
         },
       ],
     },
@@ -144,7 +194,7 @@ export const content = {
       kicker: 'About / 04',
       heading: 'Studying how intelligent agents build structured models of the physical world.',
       paragraphs: [
-        'I am a senior undergraduate in Intelligent Perception Engineering at Shanghai Jiao Tong University (School of Automation and Intelligent Sensing). My work has moved from SE(3) biomolecular representation learning and game-theoretic RL into quadruped sim-to-real navigation, Real2Sim scene reasoning at ABB Robotics, and 6B bimanual VLA deployment on physical robots.',
+        'I am a senior undergraduate in Intelligent Perception Engineering at Shanghai Jiao Tong University (School of Automation and Intelligent Sensing). My work has moved from SE(3) biomolecular representation learning and game-theoretic RL into quadruped sim-to-real navigation, Real2Sim spatial reasoning at ABB Robotics, and 6B bimanual VLA training, real-robot deployment, and empirical evaluation (CCC 2027 submission).',
         'Across simulation and real hardware, I am most interested in how explicit geometric and physical structure works alongside learned policies—making assumptions clear, failure modes diagnosable, and robot execution reliable.',
       ],
       education: 'Education',
@@ -155,7 +205,7 @@ export const content = {
       scores: 'GRE Q170 · TOEFL 107',
       beyondLabel: 'Off the Clock',
       beyondText:
-        'Lately into hardware hackathons and currently prepping for an upcoming one. Outside the lab: basketball (huge Cade Cunningham fan), playing guitar (Stevie Ray Vaughan, Pink Floyd, King Crimson), cars (hence AlexDrives), sci-fi films like Blade Runner and 2001: A Space Odyssey, Dark Souls, Civilization, and Texas Hold’em.',
+        'Lately building Hardware Hackathon Radar (tracking 33+ robotics & hardware hackathons) while gearing up for upcoming builds. Outside the lab: basketball (huge Cade Cunningham fan), playing guitar (Stevie Ray Vaughan, Pink Floyd, King Crimson), cars (hence AlexDrives), sci-fi films like Blade Runner and 2001: A Space Odyssey, Dark Souls, Civilization, and Texas Hold’em.',
       easterEggLabel: 'Easter Egg · literally-me (ASCII & 3D)',
       portraitAlt: 'Portrait of Junhao Liu',
     },
@@ -164,8 +214,9 @@ export const content = {
       contact: 'Contact',
       heading: 'Open to research discussions and 2027 graduate opportunities.',
       subcopy:
-        'Interested in 3D vision, affordance reasoning, Real2Sim simulation agents, world models, and robot learning.',
+        'Interested in 3D vision, spatial reasoning, Real2Sim simulation agents, world models, and agentic robotics.',
       github: 'github.com/AlexDrives',
+      projectHub: 'alexdrives.github.io (Project Pages)',
       resume: 'Curriculum Vitae (PDF)',
       easterEgg: 'Easter Egg · literally-me',
       stack: {
@@ -381,16 +432,24 @@ export const content = {
       eyebrow: '刘俊豪 · Junhao (Alex) Liu — 上海交通大学 ’27 · 具身智能与机器人',
       title: ['以结构化世界表征与推理，', '连接三维感知与真实行动。'],
       focus:
-        '上海交通大学智能感知工程专业本科在读（自动化与感知学院），现于 ABB Robotics 担任环境推理研发实习生。关注三维场景表征、Real2Sim 仿真智能体与视觉-语言-动作（VLA）机器人系统。',
+        '上海交通大学智能感知工程专业本科在读（自动化与感知学院），现于 ABB Robotics 担任环境推理研发实习生。关注三维场景表征、Real2Sim 仿真智能体以及视觉-语言-动作（VLA）泛化迁移与实证评测。',
       primaryCta: '精选工作',
       secondaryCta: '实习经历',
+      paperCta: 'CCC 2027 论文主页 (.io)',
       cvCta: '简历 (PDF)',
       githubCta: 'GitHub',
+      pagesCta: '项目主页汇总',
       easterEggCta: '彩蛋主页',
       highlights: [
         ['当前经历', 'ABB Robotics · 环境推理研发实习生'],
+        [
+          '在投论文',
+          'CCC 2027 在投 · RoboTwin 2.0 VLA 迁移评测（8,000 条轨迹）',
+          'https://alexdrives.github.io/robotwin-clean2clutter/',
+          'alexdrives.github.io/robotwin-clean2clutter/',
+        ],
         ['近期竞赛', '蚂蚁灵波具身大模型挑战赛 · 初赛 6 / 1,855 · 48h 真机决赛优胜奖'],
-        ['关注方向', '三维视觉 · 可供性推理 · Real2Sim · VLA 与世界模型'],
+        ['关注方向', '三维视觉 · 空间推理 · Real2Sim · Agentic Robotics'],
       ],
     },
     research: {
@@ -449,9 +508,25 @@ export const content = {
     },
     projects: {
       kicker: '精选工作 / 03',
-      heading: '围绕具身大模型、三维结构表征、感知标定与博弈决策的核心实践。',
+      heading: '涵盖在投论文、具身 VLA、三维结构表征与开源社区工具的代表性工作。',
+      pagesHub: '项目主页汇总',
       github: '@AlexDrives GitHub 主页',
       items: [
+        {
+          title: 'From Clean Demos to Cluttered Scenes: 双臂 VLA 泛化评测',
+          role: 'Team fbfyfbf · CCC 2027 在投论文（匿名评审中）',
+          date: '2026 / 12',
+          tags: ['RoboTwin 2.0', 'LingBot-VLA 2.0 (6B)', 'Flow Matching', '评测偏差审计'],
+          description:
+            '形式化 6B LingBot-VLA 2.0 闭环双臂控制器，并在 8,000 条 RoboTwin 2.0 轨迹上系统评测纯干净演示向杂乱场景迁移。通过同场景配对隔离 Stage-2 带来 +7.21 pp C2R 净提升，同时揭示 10-episode 短窗口偏高 +6.73 pp 与 47.2% 种子错配偏差。',
+          metrics: ['官方复测 82.22% C2C / 57.26% C2R', '8,000 条本地校准轨迹', 'Stage-2 +7.21 pp C2R'],
+          url: 'https://alexdrives.github.io/robotwin-clean2clutter/',
+          links: [
+            { label: '论文主页', url: 'https://alexdrives.github.io/robotwin-clean2clutter/' },
+            { label: '论文 PDF', url: 'https://alexdrives.github.io/robotwin-clean2clutter/paper/main_control_8p_noauthor.pdf' },
+          ],
+          featured: true,
+        },
         {
           title: '蚂蚁灵波具身大模型挑战赛（LingBot VLA Challenge）',
           role: 'fbfyfbf 队核心成员 · 模型训练、真机数采与推理调度',
@@ -459,9 +534,12 @@ export const content = {
           tags: ['LingBot-VLA 2.0 (6B)', '双臂真机操作', '异步 RTC 推理', 'System 2 Harness'],
           description:
             '初赛在 AMD ROCm 与抢占式集群上微调 6B VLA 完成 RoboTwin 2.0 五十项双臂任务；48 小时松灵双臂真机决赛中主导遥操与 DAgger 接管数采管线，参与训练 Infra、Training-time / 异步 RTC 调优，以及基于 DeepSeek 的长程桌面清扫子任务调度 Harness。',
-          metrics: ['初赛第 6 / 1,855 队（Clean 82.2%）', '48h 采集 646 条真机高质量示范', '真机决赛优胜奖'],
-          url: 'https://github.com/AlexDrives/lingbot-competiton-fbfyfbf',
-          featured: true,
+          metrics: ['初赛第 6 / 1,855 队', '48h 采集 646 条真机高质量示范', '真机决赛优胜奖'],
+          url: 'https://alexdrives.github.io/robotwin-clean2clutter/',
+          links: [
+            { label: '论文与项目主页', url: 'https://alexdrives.github.io/robotwin-clean2clutter/' },
+            { label: '团队仓库 (Fork)', url: 'https://github.com/AlexDrives/lingbot-competiton-fbfyfbf' },
+          ],
         },
         {
           title: 'RNA 三维结构离散表征与重建',
@@ -472,6 +550,9 @@ export const content = {
             '将面向蛋白质的几何向量量化自编码器（GCP-VQVAE）扩展至 RNA 三维主链离散化与重建：搭建 RNAsolo / cd-hit-est 同源划分至 HDF5 管线，设计 6 二面角与局部刚体表征，并引入 AlphaFold2 风格 IPA 解码器与轨迹级 FAPE 监督。',
           metrics: ['坐标 MAE 1.08 Å', 'TM-score 0.79', 'cd-hit 0.80 同源划分'],
           url: 'https://github.com/AlexDrives/RNA-GCP-VQVAE',
+          links: [
+            { label: 'GitHub', url: 'https://github.com/AlexDrives/RNA-GCP-VQVAE' },
+          ],
         },
         {
           title: '机械臂自主骰子感知与高速堆叠系统',
@@ -482,6 +563,9 @@ export const content = {
             '独立打通镜头畸变校正、单帧高密度骰子分割与点数识别、半自动采集 450+ 像素-世界坐标点对的同源单应性+二次残差补偿，以及四自由度吸盘机械臂连续堆叠控制闭环。',
           metrics: ['单帧识别 27 枚骰子', '平均定位误差 0.740 mm', '26 秒连叠 6 枚（全班 1 / 38）'],
           url: 'https://github.com/AlexDrives/Dice-detection-and-auto-stacking-with-OpenMV-and-OpenCV',
+          links: [
+            { label: 'GitHub', url: 'https://github.com/AlexDrives/Dice-detection-and-auto-stacking-with-OpenMV-and-OpenCV' },
+          ],
         },
         {
           title: '不完全信息博弈求解：自博弈 RL vs. CFR',
@@ -492,6 +576,23 @@ export const content = {
             '手写 Kuhn Poker 环境并在 PyTorch 中分析朴素自博弈 REINFORCE 的策略振荡与退化机理，进而在 OpenSpiel 中复现反事实遗憾最小化（CFR / CFR+），以可剥削度量化对比向纳什均衡族的收敛过程。',
           metrics: ['PyTorch 自博弈分析', 'OpenSpiel CFR / CFR+', 'Exploitability 收敛评测'],
           url: 'https://github.com/AlexDrives/kuhn_poker-exp',
+          links: [
+            { label: 'GitHub', url: 'https://github.com/AlexDrives/kuhn_poker-exp' },
+          ],
+        },
+        {
+          title: 'Hardware Hackathon Radar · 硬件黑客松雷达',
+          role: '开源社区索引 · 机器人与具身 HMI 赛事数据库',
+          date: '2026 / 12 — 至今',
+          tags: ['中英双语 EN / 中文', '结构化 JSON', 'GitHub Pages', 'Agent 友好'],
+          description:
+            '搭建面向全球机器人、硬件与具身人机交互黑客松的中英双语交互检索网站与结构化 JSON 知识库，配合 CI 自动校验日期、链接与数据格式，同时服务人类创客与 AI 调研助手。',
+          metrics: ['收录 33+ 活跃赛事', 'CI 链接与 Schema 校验', 'GitHub Pages 在线应用'],
+          url: 'https://alexdrives.github.io/hardware-hackathon-radar/',
+          links: [
+            { label: '在线应用', url: 'https://alexdrives.github.io/hardware-hackathon-radar/' },
+            { label: 'GitHub', url: 'https://github.com/AlexDrives/hardware-hackathon-radar' },
+          ],
         },
       ],
     },
@@ -499,7 +600,7 @@ export const content = {
       kicker: '关于我 / 04',
       heading: '关注智能体如何建立关于物理世界的结构化理解，并在真实环境中可靠行动。',
       paragraphs: [
-        '我是上海交通大学自动化与感知学院智能感知工程专业大四本科生。从早期的 RNA 三维结构离散表征与不完全信息博弈求解开始，陆续做过四足机器人 Sim2Real 导航、ABB Robotics 的 Real2Sim 场景推理，以及双臂真机 VLA 训练与部署。',
+        '我是上海交通大学自动化与感知学院智能感知工程专业大四本科生。从早期的 RNA 三维结构离散表征与不完全信息博弈求解开始，陆续做过四足机器人 Sim2Real 导航、ABB Robotics 的 Real2Sim 空间推理，以及 6B 双臂 VLA 训练、真机部署与系统性评测研究（CCC 2027 在投）。',
         '在仿真和真机项目里，我最关心的是显式几何/物理约束与学习策略怎么配合：把隐含假设写清楚，让失效原因可定位，让策略在真实环境里站得住。',
       ],
       education: '教育背景',
@@ -510,7 +611,7 @@ export const content = {
       scores: 'GRE Q170 · TOEFL 107',
       beyondLabel: '代码之外',
       beyondText:
-        '最近很上头硬件黑客松，正在准备下一场。平时爱打篮球（Cade Cunningham 球迷），也弹吉他，常听 Stevie Ray Vaughan、Pink Floyd 和 King Crimson；从小喜欢车（AlexDrives 的由来），喜欢《银翼杀手》《2001 太空漫游》，也玩魂系、《文明》和德州扑克。',
+        '最近搭建了开源的 Hardware Hackathon Radar（跟踪全球 33+ 场硬件与机器人黑客松），也正准备下一场线下制造。平时爱打篮球（Cade Cunningham 球迷），也弹吉他，常听 Stevie Ray Vaughan、Pink Floyd 和 King Crimson；从小喜欢车（AlexDrives 的由来），喜欢《银翼杀手》《2001 太空漫游》，也玩魂系、《文明》和德州扑克。',
       easterEggLabel: '彩蛋主页 · literally-me（ASCII / 3D）',
       portraitAlt: '刘俊豪个人照片',
     },
@@ -519,8 +620,9 @@ export const content = {
       contact: '联系与交流',
       heading: '期待围绕具身智能研究合作与 2027 深造机会交流。',
       subcopy:
-        '主要兴趣包括三维视觉、可供性推理、Real2Sim 仿真智能体、世界模型与机器人学习。',
+        '主要兴趣包括三维视觉、空间推理、Real2Sim 仿真智能体、世界模型与 Agentic Robotics。',
       github: 'github.com/AlexDrives',
+      projectHub: 'alexdrives.github.io（项目主页汇总）',
       resume: '个人简历 (PDF)',
       easterEgg: '彩蛋主页 · literally-me',
       stack: {

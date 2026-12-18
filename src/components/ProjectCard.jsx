@@ -7,12 +7,14 @@ function trackSpotlight(e) {
 }
 
 export default function ProjectCard({ project, index }) {
+  const links = project.links && project.links.length > 0
+    ? project.links
+    : [{ label: 'GitHub', url: project.url }]
+  const primaryUrl = project.url || links[0]?.url
+
   return (
-    <motion.a
+    <motion.article
       className={`project-card spotlight-card${project.featured ? ' project-card-featured' : ''}`}
-      href={project.url}
-      target="_blank"
-      rel="noopener noreferrer"
       onMouseMove={trackSpotlight}
       initial={{ y: 20, opacity: 0 }}
       whileInView={{ y: 0, opacity: 1 }}
@@ -28,7 +30,16 @@ export default function ProjectCard({ project, index }) {
         <span className="project-date">{project.date}</span>
       </div>
       <div className="project-body">
-        <h3>{project.title}</h3>
+        <h3>
+          <a
+            className="project-title-link"
+            href={primaryUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {project.title}
+          </a>
+        </h3>
         <p>{project.description}</p>
       </div>
       {project.metrics && (
@@ -38,8 +49,20 @@ export default function ProjectCard({ project, index }) {
       )}
       <div className="project-bottom">
         <div className="tags">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
-        <span className="external-arrow">↗</span>
+        <div className="project-actions">
+          {links.map((item) => (
+            <a
+              key={item.url + item.label}
+              className="project-action-btn"
+              href={item.url}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {item.label} <span aria-hidden="true">↗</span>
+            </a>
+          ))}
+        </div>
       </div>
-    </motion.a>
+    </motion.article>
   )
 }
