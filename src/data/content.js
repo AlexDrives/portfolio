@@ -118,6 +118,7 @@ export const content = {
           links: [
             { label: 'Project Page', url: 'https://alexdrives.github.io/robotwin-clean2clutter/' },
             { label: 'Paper PDF', url: 'https://alexdrives.github.io/robotwin-clean2clutter/paper/main_control_8p_noauthor.pdf' },
+            { label: 'Code & Audits', url: 'https://github.com/AlexDrives/robotwin-clean2clutter' },
           ],
           featured: true,
         },
@@ -524,6 +525,7 @@ export const content = {
           links: [
             { label: '论文主页', url: 'https://alexdrives.github.io/robotwin-clean2clutter/' },
             { label: '论文 PDF', url: 'https://alexdrives.github.io/robotwin-clean2clutter/paper/main_control_8p_noauthor.pdf' },
+            { label: '开源代码', url: 'https://github.com/AlexDrives/robotwin-clean2clutter' },
           ],
           featured: true,
         },
