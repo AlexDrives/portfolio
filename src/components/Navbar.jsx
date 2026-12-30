@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'motion/react'
-import { Plus } from 'lucide-react'
+import { Plus, FileDown } from 'lucide-react'
 
 function Mark() {
   return <svg className="mark" viewBox="0 0 36 36" aria-hidden="true"><path d="M7 7v17c0 3 2 5 5 5 4 0 7-3 7-8V7" /><path d="M17 29 29 7" /><path d="M22 7h7v7" /><circle cx="29" cy="27" r="2" /></svg>
@@ -36,7 +36,7 @@ export default function Navbar({ menuOpen, setMenuOpen, onHome, language, setLan
         })}
       </nav>
       <div className="nav-right">
-        <a className="cv-pill" href={t.cvUrl} target="_blank" rel="noopener noreferrer">{t.nav.cv} <span>↗</span></a>
+        <a className="cv-pill" href={t.cvUrl} target="_blank" rel="noopener noreferrer"><FileDown size={14} aria-hidden="true" />{t.nav.cv}</a>
         <div className="language-switcher" role="group" aria-label={t.switchLabel}>
           <button className={language === 'en' ? 'active' : ''} onClick={() => setLanguage('en')}>EN</button>
           <span>/</span>
