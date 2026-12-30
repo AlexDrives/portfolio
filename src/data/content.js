@@ -1,5 +1,19 @@
 export const languages = ['en', 'zh']
 
+const scout = {
+  id: 'scout',
+  title: 'Hackathon Radar Scout',
+  icon: '/scout-logo.png',
+  url: 'https://www.agensi.io/skills/hackathon-radar-scout',
+  featured: true,
+}
+
+const scoutLinks = (skill, hardware, software) => [
+  { label: skill, url: scout.url },
+  { label: hardware, url: 'https://alexdrives.github.io/hardware-hackathon-radar/' },
+  { label: software, url: 'https://github.com/AlexDrives/software-ai-hackathon-radar' },
+]
+
 export const content = {
   en: {
     localeLabel: 'EN',
@@ -176,18 +190,14 @@ export const content = {
           ],
         },
         {
-          title: 'Hardware Hackathon Radar',
-          role: 'Open-Source Community Index · Robotics & Embodied HMI',
+          ...scout,
+          role: 'Creator · Free agent skill',
           date: 'Dec 2026 — Present',
-          tags: ['Bilingual EN / 中文', 'Structured JSON', 'GitHub Pages', 'Agent-Friendly'],
           description:
-            'Built a curated bilingual index and schema-verified JSON knowledge base tracking global hardware, robotics, and physical-computing hackathons—designed for both makers planning builds and AI research agents.',
-          metrics: ['33+ curated events', 'CI schema & URL checks', 'Live GitHub Pages'],
-          url: 'https://alexdrives.github.io/hardware-hackathon-radar/',
-          links: [
-            { label: 'Live App', url: 'https://alexdrives.github.io/hardware-hackathon-radar/' },
-            { label: 'GitHub', url: 'https://github.com/AlexDrives/hardware-hackathon-radar' },
-          ],
+            'I built Scout after chasing application deadlines across event pages and travel FAQs. It uses your agent’s own search to check eligibility and flag details that matter, like a flight grant that only covers finalists.',
+          example: 'Find XR hackathons open to students in China. Which ones cover flights, and when do I need to apply?',
+          metrics: ['Dated sources', 'Offline catalogs', 'English / 中文'],
+          links: scoutLinks('Try free on Agensi', 'Hardware & XR', 'Software & AI'),
         },
       ],
     },
@@ -206,7 +216,7 @@ export const content = {
       scores: 'GRE Q170 · TOEFL 107',
       beyondLabel: 'Off the Clock',
       beyondText:
-        'Lately building Hardware Hackathon Radar (tracking 33+ robotics & hardware hackathons) while gearing up for upcoming builds. Outside the lab: basketball (huge Cade Cunningham fan), playing guitar (Stevie Ray Vaughan, Pink Floyd, King Crimson), cars (hence AlexDrives), sci-fi films like Blade Runner and 2001: A Space Odyssey, Dark Souls, Civilization, and Texas Hold’em.',
+        'My favorite part of a 48-hour hardware hackathon is watching a prototype move for the first time. Outside the lab: basketball (huge Cade Cunningham fan), playing guitar (Stevie Ray Vaughan, Pink Floyd, King Crimson), cars (hence AlexDrives), sci-fi films like Blade Runner and 2001: A Space Odyssey, Dark Souls, Civilization, and Texas Hold’em.',
       easterEggLabel: 'Easter Egg · literally-me (ASCII & 3D)',
       portraitAlt: 'Portrait of Junhao Liu',
     },
@@ -583,18 +593,14 @@ export const content = {
           ],
         },
         {
-          title: 'Hardware Hackathon Radar · 硬件黑客松雷达',
-          role: '开源社区索引 · 机器人与具身 HMI 赛事数据库',
+          ...scout,
+          role: '独立开发 · 免费 Agent 技能',
           date: '2026 / 12 — 至今',
-          tags: ['中英双语 EN / 中文', '结构化 JSON', 'GitHub Pages', 'Agent 友好'],
           description:
-            '搭建面向全球机器人、硬件与具身人机交互黑客松的中英双语交互检索网站与结构化 JSON 知识库，配合 CI 自动校验日期、链接与数据格式，同时服务人类创客与 AI 调研助手。',
-          metrics: ['收录 33+ 活跃赛事', 'CI 链接与 Schema 校验', 'GitHub Pages 在线应用'],
-          url: 'https://alexdrives.github.io/hardware-hackathon-radar/',
-          links: [
-            { label: '在线应用', url: 'https://alexdrives.github.io/hardware-hackathon-radar/' },
-            { label: 'GitHub', url: 'https://github.com/AlexDrives/hardware-hackathon-radar' },
-          ],
+            '找比赛时，报名截止日和差旅条款常常散落在不同页面。我做了 Scout，用你自己的智能体搜索主办方公告，核对报名资格，也把「只有决赛选手能报销机票」这样的限制标出来。',
+          example: '我在中国读大学。哪些 XR 黑客松可以报销机票？最晚哪天报名？',
+          metrics: ['来源与核查日期', '离线赛事库', '中英双语'],
+          links: scoutLinks('在 Agensi 免费使用', '硬件与 XR', '软件与 AI'),
         },
       ],
     },
@@ -613,7 +619,7 @@ export const content = {
       scores: 'GRE Q170 · TOEFL 107',
       beyondLabel: '代码之外',
       beyondText:
-        '最近搭建了开源的 Hardware Hackathon Radar（跟踪全球 33+ 场硬件与机器人黑客松），也正准备下一场线下制造。平时爱打篮球（Cade Cunningham 球迷），也弹吉他，常听 Stevie Ray Vaughan、Pink Floyd 和 King Crimson；从小喜欢车（AlexDrives 的由来），喜欢《银翼杀手》《2001 太空漫游》，也玩魂系、《文明》和德州扑克。',
+        '我喜欢和队友一起参加 48 小时硬件黑客松，尤其是原型第一次动起来的那一刻。平时爱打篮球（Cade Cunningham 球迷），也弹吉他，常听 Stevie Ray Vaughan、Pink Floyd 和 King Crimson；从小喜欢车（AlexDrives 的由来），喜欢《银翼杀手》《2001 太空漫游》，也玩魂系、《文明》和德州扑克。',
       easterEggLabel: '彩蛋主页 · literally-me（ASCII / 3D）',
       portraitAlt: '刘俊豪个人照片',
     },

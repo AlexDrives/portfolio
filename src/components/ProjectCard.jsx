@@ -14,6 +14,7 @@ export default function ProjectCard({ project, index }) {
 
   return (
     <motion.article
+      id={project.id}
       className={`project-card spotlight-card${project.featured ? ' project-card-featured' : ''}`}
       onMouseMove={trackSpotlight}
       initial={{ y: 20, opacity: 0 }}
@@ -24,7 +25,9 @@ export default function ProjectCard({ project, index }) {
     >
       <div className="project-top">
         <span className="project-index">
-          {project.featured && <i className="featured-dot" aria-hidden="true" />}
+          {project.icon
+            ? <img src={project.icon} alt="" width="32" height="32" />
+            : project.featured && <i className="featured-dot" aria-hidden="true" />}
           0{index + 1} {project.role ? `· ${project.role}` : ''}
         </span>
         <span className="project-date">{project.date}</span>
@@ -41,6 +44,7 @@ export default function ProjectCard({ project, index }) {
           </a>
         </h3>
         <p>{project.description}</p>
+        {project.example && <blockquote className="project-example">“{project.example}”</blockquote>}
       </div>
       {project.metrics && (
         <div className="metrics">
@@ -48,7 +52,7 @@ export default function ProjectCard({ project, index }) {
         </div>
       )}
       <div className="project-bottom">
-        <div className="tags">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
+        {project.tags && <div className="tags">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>}
         <div className="project-actions">
           {links.map((item) => (
             <a

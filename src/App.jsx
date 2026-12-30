@@ -10,7 +10,7 @@ import Contact from './components/Contact'
 import ExperienceDetail from './components/ExperienceDetail'
 import { localized } from './data/content'
 
-const SECTION_IDS = new Set(['research', 'experience', 'projects', 'about', 'contact'])
+const SECTION_IDS = new Set(['research', 'experience', 'projects', 'scout', 'about', 'contact'])
 
 function parseLocation() {
   const rawHash = window.location.hash.replace(/^#/, '')
@@ -69,11 +69,21 @@ export default function App() {
   }, [route])
   useEffect(() => {
     if (pendingSection) {
-      const timer = requestAnimationFrame(() => {
+      // Font swaps can shift the project grid after a direct link has scrolled.
+      let cancelled = false
+      const scrollToSection = () => {
+        if (cancelled) return
         document.getElementById(pendingSection)?.scrollIntoView({ behavior: 'smooth' })
+        setPendingSection(null)
+      }
+      const timer = requestAnimationFrame(() => {
+        if (pendingSection === 'scout') document.fonts.ready.then(scrollToSection)
+        else scrollToSection()
       })
-      setPendingSection(null)
-      return () => cancelAnimationFrame(timer)
+      return () => {
+        cancelled = true
+        cancelAnimationFrame(timer)
+      }
     }
   }, [route, pendingSection])
   useEffect(() => {

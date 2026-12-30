@@ -752,6 +752,25 @@ h1 {
 .external-arrow { color: #0a0a0a; }
 .project-card-featured .external-arrow { color: #fff; }
 
+#scout {
+  background: linear-gradient(125deg, #07172d, #092828);
+  scroll-margin-top: 124px;
+}
+#scout .project-top { align-items: center; color: #b0c9ce; }
+#scout .project-date { color: #b0c9ce; }
+#scout .project-body { margin: 18px 0; }
+#scout .project-actions { flex: 1 1 auto; min-width: 0; }
+#scout .project-action-btn:first-child { background: #68ead2; color: #07172d; }
+#scout .project-action-btn:first-child:hover { background: #fff; }
+.project-example {
+  margin: 16px 0 0;
+  padding-left: 14px;
+  border-left: 2px solid #68ead2;
+  color: #e4fcf9;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
 /* About */
 .about-section {
   display: grid;
