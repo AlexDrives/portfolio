@@ -1,5 +1,5 @@
 import { motion } from 'motion/react'
-import { RevealHeading } from './RevealText'
+import { CurtainPlate, RevealHeading } from './RevealText'
 import { ResearchVisual } from './VisualModels'
 
 const view = { once: true, amount: .15 }
@@ -31,9 +31,9 @@ export default function Research({ t }) {
             viewport={view}
             transition={{ duration: .5, delay: i * .07, ease: EASE }}
           >
-            <div className="research-visual-frame">
+            <CurtainPlate className="research-visual-frame" delay={i * 70}>
               <ResearchVisual index={i} />
-            </div>
+            </CurtainPlate>
             <div className="research-card-body">
               <div className="research-card-top">
                 <span>{item.number}</span>

@@ -18,7 +18,7 @@ export const content = {
   en: {
     localeLabel: 'EN',
     switchLabel: 'Language',
-    cvUrl: '/Junhao_Liu_CV.pdf',
+    cvUrl: '/Junhao_Liu_CV.pdf?v=20261228',
     nav: {
       home: 'Home',
       research: 'Research',
@@ -466,7 +466,7 @@ export const content = {
   zh: {
     localeLabel: '中文',
     switchLabel: '语言',
-    cvUrl: '/Junhao_Liu_CV_ZH.pdf',
+    cvUrl: '/Junhao_Liu_CV_ZH.pdf?v=20261226',
     nav: {
       home: '首页',
       research: '研究方向',
@@ -667,7 +667,7 @@ export const content = {
         '主要兴趣包括三维视觉、空间推理、Real2Sim 仿真智能体、世界模型与 Agentic Robotics。',
       github: 'github.com/AlexDrives',
       projectHub: 'alexdrives.github.io（项目主页汇总）',
-      resume: '个人简历 (PDF)',
+      resume: '中文简历 (PDF)',
       easterEgg: '彩蛋主页 · literally-me',
       stack: {
         '具身智能与仿真': [

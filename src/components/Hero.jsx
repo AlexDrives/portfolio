@@ -1,11 +1,23 @@
+import { useRef } from 'react'
 import PointKnot from './PointKnot'
 import { RevealHeading } from './RevealText'
-import { motion, useReducedMotion } from 'motion/react'
+import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
 import { ArrowDown, ArrowUpRight, FileText, Github, Mail } from 'lucide-react'
 
 export default function Hero({ t }) {
   const h = t.hero
+  const heroRef = useRef(null)
   const reduced = useReducedMotion()
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ['start start', 'end start'],
+  })
+
+  // Gentle architectural depth parallax on scroll-out (never fades text illegible)
+  const knotY = useTransform(scrollYProgress, [0, 1], [0, -56])
+  const knotScale = useTransform(scrollYProgress, [0, 1], [1, 0.94])
+  const copyY = useTransform(scrollYProgress, [0, 1], [0, -24])
+
   const rise = (delay) => reduced ? {} : {
     initial: { y: 12, opacity: 0 },
     animate: { y: 0, opacity: 1 },
@@ -13,10 +25,18 @@ export default function Hero({ t }) {
   }
 
   return (
-    <section id="home" className="hero">
+    <section id="home" ref={heroRef} className="hero">
       <div className="hero-stage">
-        <PointKnot />
-        <div className="hero-copy">
+        <motion.div
+          className="hero-knot-parallax"
+          style={reduced ? undefined : { y: knotY, scale: knotScale }}
+        >
+          <PointKnot />
+        </motion.div>
+        <motion.div
+          className="hero-copy"
+          style={reduced ? undefined : { y: copyY }}
+        >
           <motion.p className="eyebrow" {...rise(.02)}>{h.eyebrow}</motion.p>
           <motion.h1 {...rise(.07)}>{h.name} <span>({h.alias})</span></motion.h1>
           <RevealHeading as="p" className="hero-headline" text={h.headline} delay={0.14} immediate />
@@ -26,7 +46,7 @@ export default function Hero({ t }) {
             <a href="https://github.com/AlexDrives" target="_blank" rel="noopener noreferrer"><Github size={16} />GitHub</a>
             <a href="mailto:whichAlex@sjtu.edu.cn"><Mail size={16} />{h.email}</a>
           </motion.div>
-        </div>
+        </motion.div>
       </div>
       <motion.div className="hero-features" {...rise(.38)}>
         <a className="hero-feature paper-feature" href="https://alexdrives.github.io/robotwin-clean2clutter/" target="_blank" rel="noopener noreferrer">

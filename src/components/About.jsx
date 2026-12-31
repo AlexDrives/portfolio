@@ -1,9 +1,18 @@
-import { motion } from 'motion/react'
-import { RevealHeading, ScrollReadingText } from './RevealText'
+import { useRef } from 'react'
+import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
+import { CurtainPlate, RevealHeading, ScrollReadingText } from './RevealText'
 
 const EASE = [0.16, 1, 0.3, 1]
 
 export default function About({ t }) {
+  const portraitRef = useRef(null)
+  const reduced = useReducedMotion()
+  const { scrollYProgress } = useScroll({
+    target: portraitRef,
+    offset: ['start end', 'end start'],
+  })
+  const imgY = useTransform(scrollYProgress, [0, 1], [-14, 14])
+
   return (
     <section id="about" className="section about-section">
       <div className="about-copy">
@@ -27,11 +36,19 @@ export default function About({ t }) {
             )
         ))}
       </div>
-      <motion.figure className="portrait" initial={{ y: 16, opacity: 0 }} whileInView={{ y: 0, opacity: 1 }} viewport={{ once: true, amount: .2 }} transition={{ duration: .55, delay: .06, ease: EASE }}>
-        <img src="/portrait.jpg" alt={t.about.portraitAlt} loading="lazy" />
-        <span className="portrait-corner portrait-tl" aria-hidden="true" />
-        <span className="portrait-corner portrait-br" aria-hidden="true" />
-      </motion.figure>
+      <figure className="portrait-plate" ref={portraitRef}>
+        <CurtainPlate className="portrait">
+          <motion.img
+            src="/portrait.jpg"
+            alt={t.about.portraitAlt}
+            loading="lazy"
+            style={reduced ? undefined : { y: imgY, scale: 1.07 }}
+          />
+          <span className="portrait-corner portrait-tl" aria-hidden="true" />
+          <span className="portrait-corner portrait-br" aria-hidden="true" />
+        </CurtainPlate>
+        <figcaption className="portrait-caption">FIG · PORTRAIT — SHANGHAI</figcaption>
+      </figure>
       <motion.div className="about-meta" initial={{ y: 16, opacity: 0 }} whileInView={{ y: 0, opacity: 1 }} viewport={{ once: true, amount: .2 }} transition={{ duration: .55, delay: .12, ease: EASE }}>
         <div className="education">
           <p className="section-kicker">{t.about.education}</p>

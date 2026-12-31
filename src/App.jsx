@@ -9,6 +9,7 @@ import About from './components/About'
 import Contact from './components/Contact'
 import ExperienceDetail from './components/ExperienceDetail'
 import ProjectDetail from './components/ProjectDetail'
+import ScrollRail from './components/ScrollRail'
 import { localized } from './data/content'
 
 const SECTION_IDS = new Set(['research', 'experience', 'projects', 'scout', 'about', 'contact'])
@@ -210,6 +211,7 @@ export default function App() {
         t={t}
         activeSection={activeSection}
       />
+      <ScrollRail activeSection={activeSection} t={t} />
       <main>
         <Hero t={t} />
         <Research t={t} />

@@ -222,3 +222,24 @@ export function HairlineRule({ className = '' }) {
     />
   )
 }
+
+/**
+ * Editorial clip-path curtain reveal for visual plates and photography.
+ * Unmasks smoothly with a subtle inner zoom settle on scroll; always visible under reduced motion.
+ */
+export function CurtainPlate({ children, className = '', delay = 0 }) {
+  const ref = useRef(null)
+  const reduced = useReducedMotion()
+  const visible = useRevealVisible(ref, Boolean(reduced))
+  return (
+    <div
+      ref={ref}
+      className={`curtain-plate${visible ? ' is-visible' : ''} ${className}`.trim()}
+      style={delay ? { transitionDelay: `${delay}ms` } : undefined}
+    >
+      <div className="curtain-plate-inner">
+        {children}
+      </div>
+    </div>
+  )
+}
