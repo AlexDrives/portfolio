@@ -1,5 +1,6 @@
 import { motion } from 'motion/react'
 import ExperienceDiagram from './ExperienceDiagram'
+import { BoundaryGlyph } from './VisualModels'
 import { RevealHeading, ScrollReadingText } from './RevealText'
 
 const ease = [0.16, 1, 0.3, 1]
@@ -10,7 +11,7 @@ function trackSpotlight(e) {
   e.currentTarget.style.setProperty('--my', `${e.clientY - rect.top}px`)
 }
 
-export default function ExperienceDetail({ slug, onHome, t, language }) {
+export default function ExperienceDetail({ slug, onHome, t }) {
   const normalizedSlug = slug === 'cocreate' ? 'sharetronic' : slug
   const detail = t.detail[normalizedSlug] || t.detail[slug]
   if (!detail) {
@@ -30,7 +31,7 @@ export default function ExperienceDetail({ slug, onHome, t, language }) {
 
   return (
     <main className="detail-page">
-      {/* Band 1: Crisp White Editorial Case-Study Header */}
+      {/* Band 1: Clean Editorial Case-Study Header */}
       <div className="detail-band detail-band-white detail-hero-band">
         <div className="detail-inner">
           <div className="detail-topbar">
@@ -75,9 +76,11 @@ export default function ExperienceDetail({ slug, onHome, t, language }) {
             <motion.p className="detail-lead" initial={{ y: 12, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: .55, delay: .14, ease }}>
               {detail.lead}
             </motion.p>
-            <motion.p className="detail-exec-summary" initial={{ y: 12, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: .55, delay: .2, ease }}>
-              {detail.summary}
-            </motion.p>
+            {detail.summary && (
+              <motion.p className="detail-exec-summary" initial={{ y: 12, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: .55, delay: .2, ease }}>
+                {detail.summary}
+              </motion.p>
+            )}
           </header>
 
           {detail.confidentialityNotice && (
@@ -113,104 +116,50 @@ export default function ExperienceDetail({ slug, onHome, t, language }) {
         </div>
       </div>
 
-      {/* Band 2: Interactive Architecture Schematic & Analytical Matrix */}
+      {/* Band 2: Interactive Visual Graphic Studio */}
       <div className="detail-band detail-band-gray">
         <div className="detail-inner">
-          <motion.div
-            initial={{ y: 14, opacity: 0 }}
-            whileInView={{ y: 0, opacity: 1 }}
-            viewport={{ once: true, amount: .15 }}
-            transition={{ duration: .55, ease }}
-          >
-            <ExperienceDiagram slug={normalizedSlug} language={language} />
-          </motion.div>
+          <ExperienceDiagram
+            slug={normalizedSlug}
+            stages={detail.studioStages}
+            kicker={detail.studioKicker}
+            title={detail.studioTitle}
+          />
+        </div>
+      </div>
 
-          {(detail.formulaBlock || detail.specTable) && (
-            <section className="detail-spec-block">
-              <div className="detail-subhead">
-                <span className="section-kicker">{detail.specKicker}</span>
-                <RevealHeading text={detail.specTitle} />
-              </div>
-
-              {detail.formulaBlock && (
-                <motion.div
-                  className="formula-callout"
-                  initial={{ y: 12, opacity: 0 }}
+      {/* Band 3: Visual Boundary Cards (replacing dense prose tables!) */}
+      {detail.principles && (
+        <div className="detail-band detail-band-white">
+          <div className="detail-inner">
+            <div className="detail-subhead">
+              <span className="section-kicker">{detail.specKicker}</span>
+              <RevealHeading text={detail.specTitle} />
+            </div>
+            <div className="principles-grid">
+              {detail.principles.map((item, i) => (
+                <motion.article
+                  className="principle-card spotlight-card"
+                  key={item.title}
+                  onMouseMove={trackSpotlight}
+                  initial={{ y: 14, opacity: 0 }}
                   whileInView={{ y: 0, opacity: 1 }}
                   viewport={{ once: true, amount: .2 }}
-                  transition={{ duration: .5, ease }}
+                  transition={{ duration: .48, delay: i * .06, ease }}
                 >
-                  <div className="formula-eq-box">
-                    <span>{detail.formulaBlock.label}</span>
-                    <code>{detail.formulaBlock.equation}</code>
-                    <small>{detail.formulaBlock.subEquation}</small>
+                  <BoundaryGlyph index={i} />
+                  <div>
+                    <h3>{item.title}</h3>
+                    <p>{item.body}</p>
                   </div>
-                  <p>{detail.formulaBlock.explanation}</p>
-                </motion.div>
-              )}
-
-              {detail.specTable && (
-                <motion.div
-                  className="spec-table-wrap"
-                  initial={{ y: 12, opacity: 0 }}
-                  whileInView={{ y: 0, opacity: 1 }}
-                  viewport={{ once: true, amount: .15 }}
-                  transition={{ duration: .5, ease }}
-                >
-                  <table className="spec-table">
-                    <thead>
-                      <tr>
-                        {detail.specTable.headers.map((h) => <th key={h}>{h}</th>)}
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {detail.specTable.rows.map((row) => (
-                        <tr key={row[0]}>
-                          {row.map((cell, idx) => (
-                            <td key={idx} className={idx === 0 ? 'spec-col-primary' : ''}>
-                              {cell}
-                            </td>
-                          ))}
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </motion.div>
-              )}
-            </section>
-          )}
-        </div>
-      </div>
-
-      {/* Band 3: 2x2 Architectural Deep-Dive Modules */}
-      <div className="detail-band detail-band-white">
-        <div className="detail-inner">
-          <div className="detail-subhead">
-            <span className="section-kicker">{t.detail.modulesKicker}</span>
-            <RevealHeading text={detail.modulesTitle} />
-          </div>
-          <div className="detail-modules-grid">
-            {detail.sections.map((section, i) => (
-              <motion.article
-                className="detail-module-card spotlight-card"
-                key={section.label}
-                onMouseMove={trackSpotlight}
-                initial={{ y: 14, opacity: 0 }}
-                whileInView={{ y: 0, opacity: 1 }}
-                viewport={{ once: true, amount: .15 }}
-                transition={{ duration: .5, delay: i * .05, ease }}
-              >
-                <span className="section-kicker">{section.label}</span>
-                <h3>{section.title}</h3>
-                <p>{section.body}</p>
-                {section.takeaway && <div className="module-takeaway">{section.takeaway}</div>}
-              </motion.article>
-            ))}
+                </motion.article>
+              ))}
+            </div>
           </div>
         </div>
-      </div>
+      )}
 
-      {/* Band 4: Trajectory Connection & Open Research Questions */}
+      {/* Band 4: Trajectory Bridge & Open Research Questions */}
       <div className="detail-band detail-band-gray detail-bottom-band">
         <div className="detail-inner">
           {detail.trajectoryNote && (
@@ -233,8 +182,8 @@ export default function ExperienceDetail({ slug, onHome, t, language }) {
                   viewport={{ once: true, amount: .2 }}
                   transition={{ duration: .48, delay: i * .06, ease }}
                 >
-                  <span>0{i + 1} {item.title ? `· ${item.title}` : ''}</span>
-                  <p>{item.body || item}</p>
+                  <span>0{i + 1} · {item.title}</span>
+                  <p>{item.body}</p>
                 </motion.div>
               ))}
             </div>

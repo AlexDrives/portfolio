@@ -1,5 +1,6 @@
 import { motion } from 'motion/react'
 import { HairlineRule, RevealHeading } from './RevealText'
+import { ExperienceThumb } from './VisualModels'
 
 const EASE = [0.16, 1, 0.3, 1]
 
@@ -25,7 +26,9 @@ export default function Experience({ t, onOpenExperience }) {
             viewport={{ once: true, amount: .2 }}
             transition={{ duration: .5, delay: i * .08, ease: EASE }}
           >
-            <div className="card-index">0{i + 1}</div>
+            <div className="exp-thumb-wrap">
+              <ExperienceThumb slug={item.slug} />
+            </div>
             <div className="experience-main">
               <p className="card-meta">
                 {item.organization}

@@ -1,5 +1,6 @@
 import { motion } from 'motion/react'
 import { getProjectDetail } from '../data/projectDetails'
+import { ProjectVisual } from './VisualModels'
 import { RevealHeading, ScrollReadingText } from './RevealText'
 
 const ease = [0.16, 1, 0.3, 1]
@@ -29,7 +30,7 @@ export default function ProjectDetail({ slug, onHome, t, language }) {
 
   return (
     <main className="detail-page">
-      {/* Band 1: Crisp White Project Dossier Header */}
+      {/* Band 1: Clean Editorial Project Header + Planar Vector Graphic */}
       <div className="detail-band detail-band-white detail-hero-band">
         <div className="detail-inner">
           <div className="detail-topbar">
@@ -73,10 +74,16 @@ export default function ProjectDetail({ slug, onHome, t, language }) {
             <motion.p className="detail-lead" initial={{ y: 12, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: .55, delay: .14, ease }}>
               {detail.lead}
             </motion.p>
-            <motion.p className="detail-exec-summary" initial={{ y: 12, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: .55, delay: .2, ease }}>
-              {detail.summary}
-            </motion.p>
           </header>
+
+          <motion.div
+            className="project-detail-hero-visual"
+            initial={{ y: 14, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ duration: .55, delay: .18, ease }}
+          >
+            <ProjectVisual slug={slug} />
+          </motion.div>
 
           {detail.facts && (
             <motion.div
@@ -96,7 +103,7 @@ export default function ProjectDetail({ slug, onHome, t, language }) {
         </div>
       </div>
 
-      {/* Band 2: Pipeline Ribbon & 2x2 Engineering Breakdown */}
+      {/* Band 2: Pipeline Ribbon & Concise 2x2 Breakdown */}
       <div className="detail-band detail-band-gray">
         <div className="detail-inner">
           {detail.pipeline && (
@@ -107,7 +114,7 @@ export default function ProjectDetail({ slug, onHome, t, language }) {
               viewport={{ once: true, amount: .2 }}
               transition={{ duration: .5, ease }}
             >
-              <span className="section-kicker">{zh ? '端到端技术链路' : 'End-to-End System Pipeline'}</span>
+              <span className="section-kicker">{zh ? '系统流程' : 'System Pipeline'}</span>
               <div className="pipeline-steps">
                 {detail.pipeline.map((step, i) => (
                   <div className="pipeline-step" key={step}>
@@ -122,7 +129,7 @@ export default function ProjectDetail({ slug, onHome, t, language }) {
 
           <div className="detail-subhead">
             <span className="section-kicker">{t.detail.modulesKicker}</span>
-            <RevealHeading text={zh ? '核心实现、实验发现与复盘拆解。' : 'Key engineering modules, findings, and post-mortems.'} />
+            <RevealHeading text={zh ? '关键实现与复盘。' : 'Key engineering & takeaways.'} />
           </div>
 
           <div className="detail-modules-grid">
@@ -139,7 +146,6 @@ export default function ProjectDetail({ slug, onHome, t, language }) {
                 <span className="section-kicker">{section.label}</span>
                 <h3>{section.title}</h3>
                 <p>{section.body}</p>
-                {section.takeaway && <div className="module-takeaway">{section.takeaway}</div>}
               </motion.article>
             ))}
           </div>

@@ -1,7 +1,8 @@
 import { motion } from 'motion/react'
 import { RevealHeading } from './RevealText'
+import { ResearchVisual } from './VisualModels'
 
-const view = { once: true, amount: .2 }
+const view = { once: true, amount: .15 }
 const EASE = [0.16, 1, 0.3, 1]
 
 function trackSpotlight(e) {
@@ -30,19 +31,23 @@ export default function Research({ t }) {
             viewport={view}
             transition={{ duration: .5, delay: i * .07, ease: EASE }}
           >
-            <div className="research-card-top">
-              <span>{item.number}</span>
-              <em aria-hidden="true">{item.number}</em>
+            <div className="research-visual-frame">
+              <ResearchVisual index={i} />
             </div>
-            <h3>{item.title}</h3>
-            <p>{item.description}</p>
-            <div className="research-flow">
-              {item.flow.split(' → ').map((step, idx, arr) => (
-                <span key={step} className="flow-step">
-                  {step}
-                  {idx < arr.length - 1 && <i aria-hidden="true">→</i>}
-                </span>
-              ))}
+            <div className="research-card-body">
+              <div className="research-card-top">
+                <span>{item.number}</span>
+                <div className="research-flow">
+                  {item.flow.split(' → ').map((step, idx, arr) => (
+                    <span key={step} className="flow-step">
+                      {step}
+                      {idx < arr.length - 1 && <i aria-hidden="true">→</i>}
+                    </span>
+                  ))}
+                </div>
+              </div>
+              <h3>{item.title}</h3>
+              <p>{item.description}</p>
             </div>
           </motion.article>
         ))}
