@@ -5,7 +5,7 @@ function Mark() {
   return <svg className="mark" viewBox="0 0 36 36" aria-hidden="true"><path d="M7 7v17c0 3 2 5 5 5 4 0 7-3 7-8V7" /><path d="M17 29 29 7" /><path d="M22 7h7v7" /><circle cx="29" cy="27" r="2" /></svg>
 }
 
-export default function Navbar({ menuOpen, setMenuOpen, onHome, language, setLanguage, t, activeSection }) {
+export default function Navbar({ menuOpen, setMenuOpen, onHome, language, setLanguage, t, activeSection, darkSurface = false }) {
   const inlineLinks = [['research', t.nav.research], ['experience', t.nav.experience], ['projects', t.nav.projects], ['about', t.nav.about], ['contact', t.nav.contact]]
   const drawerLinks = [['home', t.nav.home], ...inlineLinks]
   const go = (id) => {
@@ -16,7 +16,12 @@ export default function Navbar({ menuOpen, setMenuOpen, onHome, language, setLan
     onHome?.({ section: id })
   }
   return <>
-    <motion.header className="navbar" initial={{ y: -14, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: .7, ease: [0.16, 1, 0.3, 1] }}>
+    <motion.header
+      className={`navbar${darkSurface ? ' navbar-dark' : ''}`}
+      initial={{ y: -14, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: .7, ease: [0.16, 1, 0.3, 1] }}
+    >
       <div className="nav-left">
         <button className="identity" onClick={() => onHome?.()} aria-label={t.nav.home}>
           <Mark />

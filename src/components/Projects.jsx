@@ -1,7 +1,7 @@
 import { motion } from 'motion/react'
 import ProjectCard from './ProjectCard'
 
-export default function Projects({ t }) {
+export default function Projects({ t, onOpenProject }) {
   return (
     <section id="projects" className="section projects-section">
       <motion.div
@@ -36,7 +36,7 @@ export default function Projects({ t }) {
       </motion.div>
       <div className="projects-grid">
         {t.projects.items.map((project, i) => (
-          <ProjectCard project={project} index={i} key={project.title} t={t} />
+          <ProjectCard project={project} index={i} key={project.title} t={t} onOpenProject={onOpenProject} />
         ))}
       </div>
     </section>
