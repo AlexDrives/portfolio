@@ -1,9 +1,10 @@
 import { motion } from 'motion/react'
+import { RevealHeading } from './RevealText'
 
 export default function Contact({ t }) {
   return (
     <footer id="contact" className="contact">
-      <motion.div className="tech" initial={{ y: 20, opacity: 0 }} whileInView={{ y: 0, opacity: 1 }} viewport={{ once: true }} transition={{ duration: .7 }}>
+      <motion.div className="tech" initial={{ y: 16, opacity: 0 }} whileInView={{ y: 0, opacity: 1 }} viewport={{ once: true, amount: .2 }} transition={{ duration: .55, ease: [0.16, 1, 0.3, 1] }}>
         <p className="section-kicker">{t.contact.kicker}</p>
         <div className="stack-grid">
           {Object.entries(t.contact.stack).map(([group, items]) => (
@@ -14,10 +15,10 @@ export default function Contact({ t }) {
           ))}
         </div>
       </motion.div>
-      <motion.div className="contact-bottom" initial={{ y: 20, opacity: 0 }} whileInView={{ y: 0, opacity: 1 }} viewport={{ once: true }} transition={{ duration: .7 }}>
+      <div className="contact-bottom">
         <div className="contact-copy">
           <p className="section-kicker">{t.contact.contact}</p>
-          <h2>{t.contact.heading}</h2>
+          <RevealHeading text={t.contact.heading} />
           <p>{t.contact.subcopy}</p>
         </div>
         <div className="contact-links">
@@ -27,7 +28,7 @@ export default function Contact({ t }) {
           <a href={t.cvUrl} target="_blank" rel="noopener noreferrer">{t.contact.resume} <span>↗</span></a>
           <a href="https://alexdrives.github.io/literally-me/" target="_blank" rel="noopener noreferrer">{t.contact.easterEgg} <span>↗</span></a>
         </div>
-      </motion.div>
+      </div>
       <div className="footer-line">
         <span>© {new Date().getFullYear()} Junhao Liu · 刘俊豪</span>
         <span>{t.contact.flow}</span>

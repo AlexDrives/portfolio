@@ -1,21 +1,38 @@
 import { motion } from 'motion/react'
+import { RevealHeading, ScrollReadingText } from './RevealText'
+
+const EASE = [0.16, 1, 0.3, 1]
 
 export default function About({ t }) {
   return (
     <section id="about" className="section about-section">
-      <motion.div className="about-copy" initial={{ y: 20, opacity: 0 }} whileInView={{ y: 0, opacity: 1 }} viewport={{ once: true }} transition={{ duration: .7 }}>
-        <p className="section-kicker">{t.about.kicker}</p>
-        <h2>{t.about.heading}</h2>
-        {t.about.paragraphs.map((paragraph) => (
-          <p key={paragraph}>{paragraph}</p>
+      <div className="about-copy">
+        <motion.p className="section-kicker" initial={{ y: 10, opacity: 0 }} whileInView={{ y: 0, opacity: 1 }} viewport={{ once: true, amount: .3 }} transition={{ duration: .45, ease: EASE }}>
+          {t.about.kicker}
+        </motion.p>
+        <RevealHeading text={t.about.heading} />
+        {t.about.paragraphs.map((paragraph, idx) => (
+          idx === 0
+            ? <ScrollReadingText key={paragraph} text={paragraph} />
+            : (
+              <motion.p
+                key={paragraph}
+                initial={{ y: 12, opacity: 0 }}
+                whileInView={{ y: 0, opacity: 1 }}
+                viewport={{ once: true, amount: .3 }}
+                transition={{ duration: .5, ease: EASE }}
+              >
+                {paragraph}
+              </motion.p>
+            )
         ))}
-      </motion.div>
-      <motion.figure className="portrait" initial={{ y: 20, opacity: 0 }} whileInView={{ y: 0, opacity: 1 }} viewport={{ once: true }} transition={{ duration: .7, delay: .08 }}>
+      </div>
+      <motion.figure className="portrait" initial={{ y: 16, opacity: 0 }} whileInView={{ y: 0, opacity: 1 }} viewport={{ once: true, amount: .2 }} transition={{ duration: .55, delay: .06, ease: EASE }}>
         <img src="/portrait.jpg" alt={t.about.portraitAlt} loading="lazy" />
         <span className="portrait-corner portrait-tl" aria-hidden="true" />
         <span className="portrait-corner portrait-br" aria-hidden="true" />
       </motion.figure>
-      <motion.div className="about-meta" initial={{ y: 20, opacity: 0 }} whileInView={{ y: 0, opacity: 1 }} viewport={{ once: true }} transition={{ duration: .7, delay: .14 }}>
+      <motion.div className="about-meta" initial={{ y: 16, opacity: 0 }} whileInView={{ y: 0, opacity: 1 }} viewport={{ once: true, amount: .2 }} transition={{ duration: .55, delay: .12, ease: EASE }}>
         <div className="education">
           <p className="section-kicker">{t.about.education}</p>
           <h3>{t.about.school}</h3>

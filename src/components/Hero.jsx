@@ -1,129 +1,53 @@
 import PointKnot from './PointKnot'
+import { RevealHeading } from './RevealText'
 import { motion, useReducedMotion } from 'motion/react'
-import { ArrowDown, ArrowUpRight, FileText, Github, Mail, Sparkles } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, FileText, Github, Mail } from 'lucide-react'
 
-function trackSpotlight(e) {
-  const rect = e.currentTarget.getBoundingClientRect()
-  e.currentTarget.style.setProperty('--mx', `${e.clientX - rect.left}px`)
-  e.currentTarget.style.setProperty('--my', `${e.clientY - rect.top}px`)
-}
-
-export default function Hero({ t, onOpenExperience }) {
+export default function Hero({ t }) {
   const h = t.hero
   const reduced = useReducedMotion()
   const rise = (delay) => reduced ? {} : {
-    initial: { y: 18, opacity: 0 },
+    initial: { y: 12, opacity: 0 },
     animate: { y: 0, opacity: 1 },
-    transition: { duration: 0.65, delay, ease: [0.16, 1, 0.3, 1] },
+    transition: { duration: .55, delay, ease: [0.16, 1, 0.3, 1] },
   }
 
   return (
     <section id="home" className="hero">
-      <div className="hero-grid-bg" aria-hidden="true" />
-      <div className="hero-glow hero-glow-primary" aria-hidden="true" />
-      <div className="hero-glow hero-glow-secondary" aria-hidden="true" />
-
-      <div className="hero-inner">
-        <div className="hero-stage">
-          <motion.div className="hero-copy" {...rise(0.04)}>
-            <div className="eyebrow">
-              <span className="live-dot" aria-hidden="true" />
-              {h.eyebrow}
-            </div>
-            <h1>
-              <span className="hero-name-primary">{h.name}</span>{' '}
-              <span className="hero-name-alias">({h.alias})</span>
-            </h1>
-            <p className="hero-headline">{h.headline}</p>
-            <p className="focus">{h.focus}</p>
-            <div className="hero-actions">
-              <a className="work-link" href="#projects">
-                {h.work}
-                <ArrowDown size={15} />
-              </a>
-              <a
-                className="hero-secondary-pill"
-                href="#experience/abb"
-                onClick={onOpenExperience}
-              >
-                {h.experienceCta}
-                <ArrowUpRight size={14} />
-              </a>
-              <div className="hero-inline-links">
-                <a href="https://github.com/AlexDrives" target="_blank" rel="noopener noreferrer">
-                  <Github size={15} />
-                  GitHub
-                </a>
-                <a href="mailto:whichAlex@sjtu.edu.cn">
-                  <Mail size={15} />
-                  {h.email}
-                </a>
-                <a href="https://alexdrives.github.io/literally-me/" target="_blank" rel="noopener noreferrer" className="hero-egg-link">
-                  <Sparkles size={14} />
-                  {h.easterEgg}
-                </a>
-              </div>
-            </div>
-          </motion.div>
-
-          <motion.div className="hero-visual" {...rise(0.1)}>
-            <div className="hero-visual-halo" aria-hidden="true" />
-            <PointKnot />
-            <div className="hero-visual-caption" aria-hidden="true">
-              <span className="caption-tick" />
-              <span>{h.stageCaption}</span>
-            </div>
+      <div className="hero-stage">
+        <PointKnot />
+        <div className="hero-copy">
+          <motion.p className="eyebrow" {...rise(.02)}>{h.eyebrow}</motion.p>
+          <motion.h1 {...rise(.07)}>{h.name} <span>({h.alias})</span></motion.h1>
+          <RevealHeading as="p" className="hero-headline" text={h.headline} delay={0.14} immediate />
+          <motion.p className="focus" {...rise(.26)}>{h.focus}</motion.p>
+          <motion.div className="hero-actions" {...rise(.32)}>
+            <a className="work-link" href="#projects">{h.work}<ArrowDown size={15} /></a>
+            <a href="https://github.com/AlexDrives" target="_blank" rel="noopener noreferrer"><Github size={16} />GitHub</a>
+            <a href="mailto:whichAlex@sjtu.edu.cn"><Mail size={16} />{h.email}</a>
           </motion.div>
         </div>
-
-        {h.telemetry && (
-          <motion.div className="hero-telemetry" {...rise(0.16)}>
-            {h.telemetry.map(([label, value]) => (
-              <div className="hero-telemetry-cell" key={label}>
-                <span>{label}</span>
-                <strong>{value}</strong>
-              </div>
-            ))}
-          </motion.div>
-        )}
-
-        <motion.div className="hero-features" {...rise(0.22)}>
-          <a
-            className="hero-feature paper-feature spotlight-card"
-            onMouseMove={trackSpotlight}
-            href="https://alexdrives.github.io/robotwin-clean2clutter/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <span className="feature-icon"><FileText size={21} /></span>
-            <div className="feature-content">
-              <small>{h.paperLabel}</small>
-              <h2>{h.paperTitle}</h2>
-              <p>{h.paperText}</p>
-              {h.paperMeta && <span className="feature-meta">{h.paperMeta}</span>}
-            </div>
-            <ArrowUpRight className="feature-arrow" size={18} />
-          </a>
-
-          <a
-            className="hero-feature scout-feature spotlight-card"
-            onMouseMove={trackSpotlight}
-            href={h.scout.url}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <img className="feature-icon" src={h.scout.icon} alt="" width="44" height="44" />
-            <div className="feature-content">
-              <small>{h.scoutLabel}</small>
-              <h2>{h.scout.title}</h2>
-              <p>{h.scoutText}</p>
-              {h.scoutMeta && <span className="feature-meta">{h.scoutMeta}</span>}
-            </div>
-            <ArrowUpRight className="feature-arrow" size={18} />
-          </a>
-        </motion.div>
       </div>
+      <motion.div className="hero-features" {...rise(.38)}>
+        <a className="hero-feature paper-feature" href="https://alexdrives.github.io/robotwin-clean2clutter/" target="_blank" rel="noopener noreferrer">
+          <span className="feature-icon"><FileText size={23} /></span>
+          <div>
+            <small>{h.paperLabel}</small>
+            <h2>{h.paperTitle}</h2>
+            <p>{h.paperText}</p>
+          </div>
+          <ArrowUpRight className="feature-arrow" size={19} />
+        </a>
+        <a className="hero-feature scout-feature" href={h.scout.url} target="_blank" rel="noopener noreferrer">
+          <img className="feature-icon" src={h.scout.icon} alt="" width="42" height="42" />
+          <div>
+            <small>{h.scoutLabel}</small>
+            <h2>{h.scout.title}</h2>
+            <p>{h.scoutText}</p>
+          </div>
+          <ArrowUpRight className="feature-arrow" size={19} />
+        </a>
+      </motion.div>
     </section>
   )
 }
-

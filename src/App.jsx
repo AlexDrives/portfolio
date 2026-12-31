@@ -44,7 +44,6 @@ export default function App() {
   const [route, setRoute] = useState(initial.route)
   const [pendingSection, setPendingSection] = useState(initial.section)
   const [activeSection, setActiveSection] = useState('home')
-  const [darkNavbar, setDarkNavbar] = useState(true)
   const previousRoute = useRef(route)
   const { scrollYProgress } = useScroll()
   const progressScaleX = useSpring(scrollYProgress, { stiffness: 220, damping: 32, restDelta: 0.001 })
@@ -80,10 +79,7 @@ export default function App() {
   useEffect(() => {
     const cameFromDetail = Boolean(previousRoute.current) && !route
     previousRoute.current = route
-    if (route) {
-      window.scrollTo({ top: 0, behavior: 'auto' })
-      setDarkNavbar(true)
-    }
+    if (route) requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: 'auto' }))
     if (cameFromDetail && sessionStorage.getItem('portfolio-return-pending') === 'true') {
       requestAnimationFrame(restoreScrollPosition)
     }
@@ -107,36 +103,6 @@ export default function App() {
       }
     }
   }, [route, pendingSection])
-
-  // Track dark surface under fixed navbar (dark over Hero & Detail Hero Bands, light over white/gray bands)
-  useEffect(() => {
-    const updateSurface = () => {
-      const darkTarget = route
-        ? document.querySelector('.detail-hero-band')
-        : document.getElementById('home')
-      if (!darkTarget) {
-        setDarkNavbar(false)
-        return
-      }
-      const rect = darkTarget.getBoundingClientRect()
-      setDarkNavbar(rect.bottom > 56)
-    }
-    if (route) {
-      window.scrollTo({ top: 0, behavior: 'auto' })
-      setDarkNavbar(true)
-    }
-    const raf = requestAnimationFrame(() => {
-      if (route) window.scrollTo({ top: 0, behavior: 'auto' })
-      updateSurface()
-    })
-    window.addEventListener('scroll', updateSurface, { passive: true })
-    window.addEventListener('resize', updateSurface, { passive: true })
-    return () => {
-      cancelAnimationFrame(raf)
-      window.removeEventListener('scroll', updateSurface)
-      window.removeEventListener('resize', updateSurface)
-    }
-  }, [route, language])
 
   useEffect(() => {
     if (route) return
@@ -206,7 +172,6 @@ export default function App() {
           setLanguage={changeLanguage}
           t={t}
           activeSection="experience"
-          darkSurface={darkNavbar}
         />
         <ExperienceDetail slug={route.slug} onHome={goHome} t={t} language={language} />
         <Contact t={t} />
@@ -226,7 +191,6 @@ export default function App() {
           setLanguage={changeLanguage}
           t={t}
           activeSection="projects"
-          darkSurface={darkNavbar}
         />
         <ProjectDetail slug={route.slug} onHome={goHome} t={t} language={language} />
         <Contact t={t} />
@@ -245,10 +209,9 @@ export default function App() {
         setLanguage={changeLanguage}
         t={t}
         activeSection={activeSection}
-        darkSurface={darkNavbar}
       />
       <main>
-        <Hero t={t} onOpenExperience={rememberScroll} />
+        <Hero t={t} />
         <Research t={t} />
         <Experience t={t} onOpenExperience={rememberScroll} />
         <Projects t={t} onOpenProject={rememberScroll} />

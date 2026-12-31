@@ -1,57 +1,45 @@
 import { motion } from 'motion/react'
-import { ArrowUpRight } from 'lucide-react'
+import { HairlineRule, RevealHeading } from './RevealText'
 
-function trackSpotlight(e) {
-  const rect = e.currentTarget.getBoundingClientRect()
-  e.currentTarget.style.setProperty('--mx', `${e.clientX - rect.left}px`)
-  e.currentTarget.style.setProperty('--my', `${e.clientY - rect.top}px`)
-}
+const EASE = [0.16, 1, 0.3, 1]
 
 export default function Experience({ t, onOpenExperience }) {
   return (
     <section id="experience" className="section experience-section">
-      <motion.div className="section-intro compact" initial={{ y: 20, opacity: 0 }} whileInView={{ y: 0, opacity: 1 }} viewport={{ once: true }} transition={{ duration: .7 }}>
-        <p className="section-kicker">{t.experience.kicker}</p>
-        <h2>{t.experience.heading}</h2>
-      </motion.div>
+      <div className="section-intro compact">
+        <motion.p className="section-kicker" initial={{ y: 10, opacity: 0 }} whileInView={{ y: 0, opacity: 1 }} viewport={{ once: true, amount: .3 }} transition={{ duration: .45, ease: EASE }}>
+          {t.experience.kicker}
+        </motion.p>
+        <RevealHeading text={t.experience.heading} />
+      </div>
+      <HairlineRule />
       <div className="experience-list">
         {t.experience.items.map((item, i) => (
           <motion.a
             href={`#experience/${item.slug}`}
             onClick={onOpenExperience}
-            onMouseMove={trackSpotlight}
-            className={`experience-card spotlight-card${i === 0 ? ' experience-card-featured' : ''}`}
+            className="experience-card"
             key={item.slug}
-            initial={{ y: 20, opacity: 0 }}
+            initial={{ y: 14, opacity: 0 }}
             whileInView={{ y: 0, opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: .65, delay: i * .08 }}
+            viewport={{ once: true, amount: .2 }}
+            transition={{ duration: .5, delay: i * .08, ease: EASE }}
           >
             <div className="card-index">0{i + 1}</div>
             <div className="experience-main">
-              <div className="experience-meta-row">
-                <p className="card-meta">
-                  {item.organization}
-                  {item.location ? <> <span>·</span> {item.location} </> : ' '}
-                  <span>·</span> {item.date}
-                </p>
-                {item.statusBadge && <span className="exp-status-badge">{item.statusBadge}</span>}
-              </div>
+              <p className="card-meta">
+                {item.organization}
+                {item.location ? <> <span>·</span> {item.location} </> : ' '}
+                <span>·</span> {item.date}
+              </p>
               <h3>{item.title}</h3>
               <p>{item.description}</p>
-              {item.highlights && (
-                <div className="exp-highlights">
-                  {item.highlights.map((hl) => (
-                    <span key={hl}><i aria-hidden="true" />{hl}</span>
-                  ))}
-                </div>
-              )}
               <div className="experience-bottom-row">
                 <div className="tags">{item.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
-                <span className="card-detail-hint">{t.experience.read} <ArrowUpRight size={13} /></span>
+                <span className="card-detail-hint">{t.experience.read} →</span>
               </div>
             </div>
-            <span className="card-arrow"><ArrowUpRight size={22} /></span>
+            <span className="card-arrow">↗</span>
           </motion.a>
         ))}
       </div>

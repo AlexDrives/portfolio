@@ -69,7 +69,7 @@ export default function ExperienceDiagram({ slug, language }) {
     const opLoop2 = focusMode === 'loop1' ? 0.28 : 1
 
     return (
-      <div className="arch-card arch-card-dark">
+      <div className="arch-card">
         <div className="arch-card-head">
           <div>
             <span className="section-kicker">
@@ -109,141 +109,132 @@ export default function ExperienceDiagram({ slug, language }) {
             aria-label={zh ? 'ABB 环境推理双闭环高层级概念架构图' : 'ABB environment reasoning dual-loop high-level conceptual architecture'}
           >
             <defs>
-              <marker id="abb-arr-light" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#94a3b8" />
-              </marker>
-              <marker id="abb-arr-cyan" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#38bdf8" />
+              <marker id="abb-arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#18181b" />
               </marker>
               <marker id="abb-arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#5eead4" />
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#0e7490" />
               </marker>
             </defs>
 
             {/* LOOP I BAND */}
             <g style={{ opacity: opLoop1, transition: 'opacity 0.25s ease' }}>
-              <rect x="14" y="14" width="1052" height="162" rx="10" fill="rgba(255,255,255,0.025)" stroke="rgba(148,163,184,0.18)" />
-              <text x="32" y="38" fontSize="10" fontWeight="600" letterSpacing="0.09em" fill="#38bdf8">
+              <rect x="14" y="14" width="1052" height="162" rx="6" fill="#fafafa" stroke="#e4e4e7" />
+              <text x="32" y="38" fontSize="10" fontWeight="600" letterSpacing="0.08em" fill="#52525b">
                 {zh ? 'LOOP I · 资产与世界层 — 测量驱动 REAL-TO-CODE-TO-SIM 与独立只读验收' : 'LOOP I · ASSET & WORLD LAYER — MEASUREMENT-DRIVEN REAL-TO-CODE-TO-SIM & READ-ONLY AUDIT'}
               </text>
 
-              {/* Node 01 */}
               <g
                 className={`svg-node${selectedNode === 'n1' ? ' svg-node-selected' : ''}`}
                 transform="translate(32, 54)"
                 onClick={() => setSelectedNode(selectedNode === 'n1' ? null : 'n1')}
               >
-                <rect width="302" height="104" rx="8" fill="#0d1320" stroke={selectedNode === 'n1' ? '#38bdf8' : 'rgba(148,163,184,0.28)'} strokeWidth={selectedNode === 'n1' ? '1.8' : '1'} />
-                <text x="16" y="26" fontSize="11.5" fontWeight="600" fill="#f8fafc">01 · {nodes.n1.title}</text>
-                <text x="16" y="50" fontSize="10.5" fill="#94a3b8">{zh ? '标定 RGB-D / 点云 · 实物坐标系对齐' : 'Calibrated RGB-D / point clouds · Object frames'}</text>
-                <text x="16" y="69" fontSize="10.5" fill="#94a3b8">{zh ? '显式分离实测值、拟合值与未知遮挡' : 'Separates measured facts vs. occluded unknowns'}</text>
-                <text x="16" y="90" fontSize="9.5" fill="#38bdf8">{zh ? '输入隔离：不接触任务指令或下游评测' : 'Input-isolated from downstream task & eval'}</text>
+                <rect width="302" height="104" rx="5" fill="#ffffff" stroke={selectedNode === 'n1' ? '#0a0a0a' : '#d4d4d8'} strokeWidth={selectedNode === 'n1' ? '1.8' : '1'} />
+                <text x="16" y="26" fontSize="11.5" fontWeight="600" fill="#0a0a0a">01 · {nodes.n1.title}</text>
+                <text x="16" y="50" fontSize="10.5" fill="#52525b">{zh ? '标定 RGB-D / 点云 · 实物坐标系对齐' : 'Calibrated RGB-D / point clouds · Object frames'}</text>
+                <text x="16" y="69" fontSize="10.5" fill="#52525b">{zh ? '显式分离实测值、拟合值与未知遮挡' : 'Separates measured facts vs. occluded unknowns'}</text>
+                <text x="16" y="90" fontSize="9.5" fill="#0e7490">{zh ? '输入隔离：不接触任务指令或下游评测' : 'Input-isolated from downstream task & eval'}</text>
               </g>
 
-              <line x1="334" y1="106" x2="380" y2="106" stroke="#38bdf8" strokeWidth="1.4" markerEnd="url(#abb-arr-cyan)" />
+              <line x1="334" y1="106" x2="380" y2="106" stroke="#18181b" strokeWidth="1.3" markerEnd="url(#abb-arr-ink)" />
 
-              {/* Node 02 */}
               <g
                 className={`svg-node${selectedNode === 'n2' ? ' svg-node-selected' : ''}`}
                 transform="translate(388, 54)"
                 onClick={() => setSelectedNode(selectedNode === 'n2' ? null : 'n2')}
               >
-                <rect width="304" height="104" rx="8" fill="#0d1726" stroke={selectedNode === 'n2' ? '#38bdf8' : 'rgba(56,189,248,0.42)'} strokeWidth={selectedNode === 'n2' ? '1.8' : '1.2'} />
-                <text x="16" y="26" fontSize="11.5" fontWeight="600" fill="#7dd3fc">02 · {zh ? '可编辑源码重建与只读验收' : 'Editable Procedural Code & Audit'}</text>
-                <text x="16" y="50" fontSize="10.5" fill="#cbd5e1">{zh ? 'Blender Python 直接引用冻结米制参数' : 'Blender Python bound to frozen metric records'}</text>
-                <text x="16" y="69" fontSize="10.5" fill="#94a3b8">{zh ? '独立进程回读最终求值网格与碰撞包络' : 'Independent process audits evaluated meshes'}</text>
-                <text x="16" y="90" fontSize="9.5" fill="#5eead4">{zh ? '源码 + 测量 = 不可变资产版本 W' : 'Source + frozen metrics = immutable world W'}</text>
+                <rect width="304" height="104" rx="5" fill="#ffffff" stroke={selectedNode === 'n2' ? '#0e7490' : '#0e7490'} strokeWidth={selectedNode === 'n2' ? '2' : '1.25'} />
+                <text x="16" y="26" fontSize="11.5" fontWeight="600" fill="#0e7490">02 · {zh ? '可编辑源码重建与只读验收' : 'Editable Procedural Code & Audit'}</text>
+                <text x="16" y="50" fontSize="10.5" fill="#3f3f46">{zh ? 'Blender Python 直接引用冻结米制参数' : 'Blender Python bound to frozen metric records'}</text>
+                <text x="16" y="69" fontSize="10.5" fill="#52525b">{zh ? '独立进程回读最终求值网格与碰撞包络' : 'Independent process audits evaluated meshes'}</text>
+                <text x="16" y="90" fontSize="9.5" fill="#71717a">{zh ? '源码 + 测量 = 不可变资产版本 W' : 'Source + frozen metrics = immutable world W'}</text>
               </g>
 
-              <line x1="692" y1="106" x2="738" y2="106" stroke="#38bdf8" strokeWidth="1.4" markerEnd="url(#abb-arr-cyan)" />
+              <line x1="692" y1="106" x2="738" y2="106" stroke="#18181b" strokeWidth="1.3" markerEnd="url(#abb-arr-ink)" />
 
-              {/* Node 03 */}
               <g
                 className={`svg-node${selectedNode === 'n3' ? ' svg-node-selected' : ''}`}
                 transform="translate(746, 54)"
                 onClick={() => setSelectedNode(selectedNode === 'n3' ? null : 'n3')}
               >
-                <rect width="302" height="104" rx="8" fill="#0d1320" stroke={selectedNode === 'n3' ? '#38bdf8' : 'rgba(148,163,184,0.28)'} strokeWidth={selectedNode === 'n3' ? '1.8' : '1'} />
-                <text x="16" y="26" fontSize="11.5" fontWeight="600" fill="#f8fafc">03 · {zh ? 'Port–Mate 接口与物理求解' : 'Port–Mate & Physics Feasibility'}</text>
-                <text x="16" y="50" fontSize="10.5" fill="#94a3b8">{zh ? 'CAD 启发功能端口 · 显式任务约束' : 'CAD-inspired part interfaces & constraints'}</text>
-                <text x="16" y="69" fontSize="10.5" fill="#94a3b8">{zh ? 'LLM/VLM 关系规划 + 确定性几何求解' : 'LLM/VLM planning + deterministic solver'}</text>
-                <text x="16" y="90" fontSize="9.5" fill="#38bdf8">{zh ? 'OmniGibson / MuJoCo 物理稳态校验' : 'OmniGibson / MuJoCo stability verification'}</text>
+                <rect width="302" height="104" rx="5" fill="#ffffff" stroke={selectedNode === 'n3' ? '#0a0a0a' : '#d4d4d8'} strokeWidth={selectedNode === 'n3' ? '1.8' : '1'} />
+                <text x="16" y="26" fontSize="11.5" fontWeight="600" fill="#0a0a0a">03 · {zh ? 'Port–Mate 接口与物理求解' : 'Port–Mate & Physics Feasibility'}</text>
+                <text x="16" y="50" fontSize="10.5" fill="#52525b">{zh ? 'CAD 启发功能端口 · 显式任务约束' : 'CAD-inspired part interfaces & constraints'}</text>
+                <text x="16" y="69" fontSize="10.5" fill="#52525b">{zh ? 'LLM/VLM 关系规划 + 确定性几何求解' : 'LLM/VLM planning + deterministic solver'}</text>
+                <text x="16" y="90" fontSize="9.5" fill="#71717a">{zh ? 'OmniGibson / MuJoCo 物理稳态校验' : 'OmniGibson / MuJoCo stability verification'}</text>
               </g>
             </g>
 
-            {/* Vertical handoff connector from Loop I -> Loop II */}
+            {/* Vertical handoff connector */}
             <path
               className="svg-flow-dash"
-              d="M 540 158 L 540 202 L 183 202 L 183 232"
+              d="M 540 158 L 540 198 L 183 198 L 183 232"
               fill="none"
-              stroke="#5eead4"
-              strokeWidth="1.5"
+              stroke="#0e7490"
+              strokeWidth="1.4"
               strokeDasharray="6 4"
               markerEnd="url(#abb-arr-teal)"
             />
 
             {/* LOOP II BAND */}
             <g style={{ opacity: opLoop2, transition: 'opacity 0.25s ease' }}>
-              <rect x="14" y="194" width="1052" height="184" rx="10" fill="rgba(20,184,166,0.03)" stroke="rgba(94,234,212,0.2)" />
-              <text x="32" y="218" fontSize="10" fontWeight="600" letterSpacing="0.09em" fill="#5eead4">
+              <rect x="14" y="194" width="1052" height="184" rx="6" fill="#f8fafc" stroke="#e2e8f0" />
+              <text x="32" y="218" fontSize="10" fontWeight="600" letterSpacing="0.08em" fill="#0e7490">
                 {zh ? 'LOOP II · 策略与反馈层 — 并行扰动数字孪生、沙盒闭环审计与 CODING AGENT 协同迭代' : 'LOOP II · POLICY & FEEDBACK LAYER — PERTURBED TWINS, SANDBOXED AUDITING & AGENT CO-ITERATION'}
               </text>
 
-              {/* Node 04 */}
               <g
                 className={`svg-node${selectedNode === 'n4' ? ' svg-node-selected' : ''}`}
                 transform="translate(32, 236)"
                 onClick={() => setSelectedNode(selectedNode === 'n4' ? null : 'n4')}
               >
-                <rect width="302" height="104" rx="8" fill="#0d1320" stroke={selectedNode === 'n4' ? '#5eead4' : 'rgba(94,234,212,0.34)'} strokeWidth={selectedNode === 'n4' ? '1.8' : '1.1'} />
-                <text x="16" y="26" fontSize="11.5" fontWeight="600" fill="#f8fafc">04 · {nodes.n4.title}</text>
-                <text x="16" y="50" fontSize="10.5" fill="#94a3b8">{zh ? '系统扰动尺度、质量、摩擦与碰撞近似' : 'Perturbs scale, mass, friction & collision hulls'}</text>
-                <text x="16" y="69" fontSize="10.5" fill="#94a3b8">{zh ? '叠加相机配准残差、工具偏移与控制时延' : 'Injects registration residuals, offsets & latency'}</text>
-                <text x="16" y="90" fontSize="9.5" fill="#5eead4">{zh ? '同初态换目标 / 边界 / 极值组合压力题' : 'Paired goal swaps, boundary & extreme suites'}</text>
+                <rect width="302" height="104" rx="5" fill="#ffffff" stroke={selectedNode === 'n4' ? '#0a0a0a' : '#d4d4d8'} strokeWidth={selectedNode === 'n4' ? '1.8' : '1'} />
+                <text x="16" y="26" fontSize="11.5" fontWeight="600" fill="#0a0a0a">04 · {nodes.n4.title}</text>
+                <text x="16" y="50" fontSize="10.5" fill="#52525b">{zh ? '系统扰动尺度、质量、摩擦与碰撞近似' : 'Perturbs scale, mass, friction & collision hulls'}</text>
+                <text x="16" y="69" fontSize="10.5" fill="#52525b">{zh ? '叠加相机配准残差、工具偏移与控制时延' : 'Injects registration residuals, offsets & latency'}</text>
+                <text x="16" y="90" fontSize="9.5" fill="#0e7490">{zh ? '同初态换目标 / 边界 / 极值组合压力题' : 'Paired goal swaps, boundary & extreme suites'}</text>
               </g>
 
-              <line x1="334" y1="288" x2="380" y2="288" stroke="#5eead4" strokeWidth="1.4" markerEnd="url(#abb-arr-teal)" />
+              <line x1="334" y1="288" x2="380" y2="288" stroke="#18181b" strokeWidth="1.3" markerEnd="url(#abb-arr-ink)" />
 
-              {/* Node 05 */}
               <g
                 className={`svg-node${selectedNode === 'n5' ? ' svg-node-selected' : ''}`}
                 transform="translate(388, 236)"
                 onClick={() => setSelectedNode(selectedNode === 'n5' ? null : 'n5')}
               >
-                <rect width="304" height="104" rx="8" fill="#0d1320" stroke={selectedNode === 'n5' ? '#5eead4' : 'rgba(148,163,184,0.28)'} strokeWidth={selectedNode === 'n5' ? '1.8' : '1'} />
-                <text x="16" y="26" fontSize="11.5" fontWeight="600" fill="#f8fafc">05 · {zh ? '隔离沙盒闭环策略评测' : 'Isolated Sandboxed Evaluation'}</text>
-                <text x="16" y="50" fontSize="10.5" fill="#94a3b8">{zh ? '冻结单一观测条件化策略 P（无真值泄漏）' : 'Frozen observation-conditioned policy P'}</text>
-                <text x="16" y="69" fontSize="10.5" fill="#94a3b8">{zh ? '独立裁判 J 逐毫秒审计接触、载荷与终态' : 'Stepwise contact, load & stability judge J'}</text>
-                <text x="16" y="90" fontSize="9.5" fill="#38bdf8">{zh ? '盲测种子隔离 · 确定性重放与哈希校验' : 'Blind-seed isolation · Deterministic replay'}</text>
+                <rect width="304" height="104" rx="5" fill="#ffffff" stroke={selectedNode === 'n5' ? '#0a0a0a' : '#18181b'} strokeWidth={selectedNode === 'n5' ? '2' : '1.2'} />
+                <text x="16" y="26" fontSize="11.5" fontWeight="600" fill="#0a0a0a">05 · {zh ? '隔离沙盒闭环策略评测' : 'Isolated Sandboxed Evaluation'}</text>
+                <text x="16" y="50" fontSize="10.5" fill="#3f3f46">{zh ? '冻结单一观测条件化策略 P（无真值泄漏）' : 'Frozen observation-conditioned policy P'}</text>
+                <text x="16" y="69" fontSize="10.5" fill="#52525b">{zh ? '独立裁判 J 逐毫秒审计接触、载荷与终态' : 'Stepwise contact, load & stability judge J'}</text>
+                <text x="16" y="90" fontSize="9.5" fill="#71717a">{zh ? '盲测种子隔离 · 确定性重放与哈希校验' : 'Blind-seed isolation · Deterministic replay'}</text>
               </g>
 
-              <line x1="692" y1="288" x2="738" y2="288" stroke="#5eead4" strokeWidth="1.4" markerEnd="url(#abb-arr-teal)" />
+              <line x1="692" y1="288" x2="738" y2="288" stroke="#18181b" strokeWidth="1.3" markerEnd="url(#abb-arr-ink)" />
 
-              {/* Node 06 */}
               <g
                 className={`svg-node${selectedNode === 'n6' ? ' svg-node-selected' : ''}`}
                 transform="translate(746, 236)"
                 onClick={() => setSelectedNode(selectedNode === 'n6' ? null : 'n6')}
               >
-                <rect width="302" height="104" rx="8" fill="#081c24" stroke={selectedNode === 'n6' ? '#67e8f9' : '#2dd4bf'} strokeWidth={selectedNode === 'n6' ? '2' : '1.3'} />
-                <text x="16" y="26" fontSize="11.5" fontWeight="600" fill="#99f6e4">06 · {zh ? 'Coding Agent 协同迭代' : 'Coding-Agent Co-Iteration'}</text>
+                <rect width="302" height="104" rx="5" fill="#14283e" stroke={selectedNode === 'n6' ? '#0e7490' : '#14283e'} strokeWidth={selectedNode === 'n6' ? '2' : '1'} />
+                <text x="16" y="26" fontSize="11.5" fontWeight="600" fill="#ffffff">06 · {zh ? 'Coding Agent 协同迭代' : 'Coding-Agent Co-Iteration'}</text>
                 <text x="16" y="50" fontSize="10.5" fill="#cbd5e1">{zh ? '分析只读日志 E · 定位最早可观测偏差' : 'Reads immutable traces E · Earliest divergence'}</text>
                 <text x="16" y="69" fontSize="10.5" fill="#94a3b8">{zh ? '提出可证伪补丁：分别改进 W 或改进 P' : 'Falsifiable patches to twin W or policy P'}</text>
-                <text x="16" y="90" fontSize="9.5" fill="#67e8f9">{zh ? '(W₀,W₁) × (P₀,P₁) 交叉验收后准入' : 'Gated by (W₀,W₁) × (P₀,P₁) cross-eval'}</text>
+                <text x="16" y="90" fontSize="9.5" fill="#6ce5d1">{zh ? '(W₀,W₁) × (P₀,P₁) 交叉验收后准入' : 'Gated by (W₀,W₁) × (P₀,P₁) cross-eval'}</text>
               </g>
 
-              {/* Feedback loop along bottom */}
               <path
                 className="svg-flow-dash"
                 d="M 897 340 L 897 362 L 540 362 L 540 344"
                 fill="none"
-                stroke="#38bdf8"
+                stroke="#0e7490"
                 strokeWidth="1.3"
                 strokeDasharray="5 4"
-                markerEnd="url(#abb-arr-cyan)"
+                markerEnd="url(#abb-arr-teal)"
               />
-              <text x="720" y="357" textAnchor="middle" fontSize="9.5" fontWeight="500" fill="#7dd3fc">
-                {zh ? '交叉对照复测 ΔW / ΔP · 内部实现与未公开指标保密中' : 'Cross-evaluated ΔW / ΔP updates · Internals & benchmarks redacted'}
+              <rect x="576" y="352" width="290" height="18" rx="9" fill="#f8fafc" />
+              <text x="721" y="365" textAnchor="middle" fontSize="9.5" fontWeight="500" fill="#0e7490">
+                {zh ? '交叉对照复测 ΔW / ΔP · 内部实现与未公开指标保密中' : 'Cross-evaluated ΔW / ΔP updates · Internals redacted'}
               </text>
             </g>
           </svg>
@@ -262,8 +253,8 @@ export default function ExperienceDiagram({ slug, language }) {
           ) : (
             <p className="arch-inspector-hint">
               {zh
-                ? '💡 提示：点击上方任意模块（01–06），可查看该环节在脱敏架构中的职责与数据隔离边界。'
-                : '💡 Tip: Select any module (01–06) above to inspect its role and isolation boundary within the dual-loop paradigm.'}
+                ? '点击上方任意模块（01–06），可查看该环节在脱敏架构中的职责与数据隔离边界。'
+                : 'Select any stage (01–06) above to inspect its role and isolation boundary within the dual-loop paradigm.'}
             </p>
           )}
         </div>
@@ -271,7 +262,7 @@ export default function ExperienceDiagram({ slug, language }) {
     )
   }
 
-  // ShareTronic Interactive Dark-Studio Architecture Diagram
+  // ShareTronic Interactive Light Blueprint Architecture Diagram
   const stNodes = {
     s1: {
       loop: 'loopA',
@@ -324,7 +315,7 @@ export default function ExperienceDiagram({ slug, language }) {
   const opB = focusMode === 'loopA' ? 0.28 : 1
 
   return (
-    <div className="arch-card arch-card-dark">
+    <div className="arch-card">
       <div className="arch-card-head">
         <div>
           <span className="section-kicker">
@@ -364,98 +355,99 @@ export default function ExperienceDiagram({ slug, language }) {
           aria-label={zh ? 'ShareTronic 四足机器人 RL 导航与 Sim2Real 架构图' : 'ShareTronic quadruped RL navigation and Sim2Real architecture'}
         >
           <defs>
-            <marker id="st-arr-c" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#38bdf8" />
+            <marker id="st-arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#18181b" />
             </marker>
-            <marker id="st-arr-t" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#5eead4" />
+            <marker id="st-arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#0f766e" />
             </marker>
           </defs>
 
           <g style={{ opacity: opA, transition: 'opacity 0.25s ease' }}>
-            <rect x="14" y="14" width="1052" height="202" rx="10" fill="rgba(255,255,255,0.025)" stroke="rgba(148,163,184,0.18)" />
-            <text x="32" y="38" fontSize="10" fontWeight="600" letterSpacing="0.08em" fill="#38bdf8">
+            <rect x="14" y="14" width="1052" height="202" rx="6" fill="#fafafa" stroke="#e4e4e7" />
+            <text x="32" y="38" fontSize="10" fontWeight="600" letterSpacing="0.08em" fill="#52525b">
               {zh ? 'LOOP A · ISAAC SIM / LAB 强化学习导航训练 → UNITREE GO2 ROS2 实机部署与排障' : 'LOOP A · ISAAC SIM / LAB RL TRAINING → UNITREE GO2 ROS2 DEPLOYMENT & DIAGNOSTICS'}
             </text>
 
             <g className={`svg-node${selectedNode === 's1' ? ' svg-node-selected' : ''}`} transform="translate(32, 54)" onClick={() => setSelectedNode(selectedNode === 's1' ? null : 's1')}>
-              <rect width="228" height="96" rx="8" fill="#0d1320" stroke={selectedNode === 's1' ? '#38bdf8' : 'rgba(148,163,184,0.28)'} strokeWidth={selectedNode === 's1' ? '1.8' : '1'} />
-              <text x="14" y="24" fontSize="11.5" fontWeight="600" fill="#f8fafc">01 · {stNodes.s1.title}</text>
-              <text x="14" y="46" fontSize="10.5" fill="#94a3b8">Orbit → NVIDIA Isaac Lab / Sim</text>
-              <text x="14" y="64" fontSize="10" fill="#94a3b8">{zh ? 'UAV NavRL 适配 12-DoF Go2' : 'UAV NavRL adapted to 12-DoF Go2'}</text>
-              <text x="14" y="83" fontSize="9.5" fill="#38bdf8">{zh ? '朝向对齐 · 雷达视场 · 动态障碍' : 'Heading frame · Radar · Obstacles'}</text>
+              <rect width="228" height="96" rx="5" fill="#ffffff" stroke={selectedNode === 's1' ? '#0a0a0a' : '#d4d4d8'} strokeWidth={selectedNode === 's1' ? '1.8' : '1'} />
+              <text x="14" y="24" fontSize="11.5" fontWeight="600" fill="#0a0a0a">01 · {stNodes.s1.title}</text>
+              <text x="14" y="46" fontSize="10.5" fill="#52525b">Orbit → NVIDIA Isaac Lab / Sim</text>
+              <text x="14" y="64" fontSize="10" fill="#52525b">{zh ? 'UAV NavRL 适配 12-DoF Go2' : 'UAV NavRL adapted to 12-DoF Go2'}</text>
+              <text x="14" y="83" fontSize="9.5" fill="#71717a">{zh ? '朝向对齐 · 雷达视场 · 动态障碍' : 'Heading frame · Radar · Obstacles'}</text>
             </g>
 
-            <line x1="260" y1="102" x2="290" y2="102" stroke="#38bdf8" strokeWidth="1.4" markerEnd="url(#st-arr-c)" />
+            <line x1="260" y1="102" x2="290" y2="102" stroke="#18181b" strokeWidth="1.3" markerEnd="url(#st-arr-ink)" />
 
             <g className={`svg-node${selectedNode === 's2' ? ' svg-node-selected' : ''}`} transform="translate(296, 54)" onClick={() => setSelectedNode(selectedNode === 's2' ? null : 's2')}>
-              <rect width="242" height="96" rx="8" fill="#0d1320" stroke={selectedNode === 's2' ? '#38bdf8' : 'rgba(148,163,184,0.28)'} strokeWidth={selectedNode === 's2' ? '1.8' : '1'} />
-              <text x="14" y="24" fontSize="11.5" fontWeight="600" fill="#f8fafc">02 · {stNodes.s2.title}</text>
-              <text x="14" y="46" fontSize="10.5" fill="#cbd5e1">{zh ? '抑制侧身横走与航向抖动' : 'Suppress crab-walk & yaw drift'}</text>
-              <text x="14" y="64" fontSize="10" fill="#94a3b8">{zh ? '控制延迟 · 雷达噪声 · 外力推搡' : 'Delay · Noise · External pushes'}</text>
-              <text x="14" y="83" fontSize="9.5" fill="#38bdf8">{zh ? 'L40 并行策略迭代与定量评测' : 'Parallel L40 training sweeps'}</text>
+              <rect width="242" height="96" rx="5" fill="#ffffff" stroke={selectedNode === 's2' ? '#0a0a0a' : '#18181b'} strokeWidth={selectedNode === 's2' ? '2' : '1.2'} />
+              <text x="14" y="24" fontSize="11.5" fontWeight="600" fill="#0a0a0a">02 · {stNodes.s2.title}</text>
+              <text x="14" y="46" fontSize="10.5" fill="#3f3f46">{zh ? '抑制侧身横走与航向抖动' : 'Suppress crab-walk & yaw drift'}</text>
+              <text x="14" y="64" fontSize="10" fill="#52525b">{zh ? '控制延迟 · 雷达噪声 · 外力推搡' : 'Delay · Noise · External pushes'}</text>
+              <text x="14" y="83" fontSize="9.5" fill="#71717a">{zh ? 'L40 并行策略迭代与定量评测' : 'Parallel L40 training sweeps'}</text>
             </g>
 
-            <line x1="538" y1="102" x2="568" y2="102" stroke="#38bdf8" strokeWidth="1.4" markerEnd="url(#st-arr-c)" />
+            <line x1="538" y1="102" x2="568" y2="102" stroke="#18181b" strokeWidth="1.3" markerEnd="url(#st-arr-ink)" />
 
             <g className={`svg-node${selectedNode === 's3' ? ' svg-node-selected' : ''}`} transform="translate(574, 54)" onClick={() => setSelectedNode(selectedNode === 's3' ? null : 's3')}>
-              <rect width="234" height="96" rx="8" fill="#081c24" stroke={selectedNode === 's3' ? '#67e8f9' : '#2dd4bf'} strokeWidth={selectedNode === 's3' ? '2' : '1.3'} />
-              <text x="14" y="24" fontSize="11.5" fontWeight="600" fill="#99f6e4">03 · {stNodes.s3.title}</text>
-              <text x="14" y="46" fontSize="10.5" fill="#cbd5e1">{zh ? '相机流 · DDS 通信 · 局部栅格' : 'Camera · DDS · Occupancy map'}</text>
-              <text x="14" y="64" fontSize="10" fill="#94a3b8">{zh ? '定位动态避障响应滞后根因：' : 'Dynamic-obstacle failure root:'}</text>
-              <text x="14" y="83" fontSize="9.5" fontWeight="600" fill="#5eead4">{zh ? '移动目标占据地图更新延迟' : 'Moving-object map update lag'}</text>
+              <rect width="234" height="96" rx="5" fill="#ffffff" stroke={selectedNode === 's3' ? '#0f766e' : '#0f766e'} strokeWidth={selectedNode === 's3' ? '2' : '1.3'} />
+              <text x="14" y="24" fontSize="11.5" fontWeight="600" fill="#0f766e">03 · {stNodes.s3.title}</text>
+              <text x="14" y="46" fontSize="10.5" fill="#3f3f46">{zh ? '相机流 · DDS 通信 · 局部栅格' : 'Camera · DDS · Occupancy map'}</text>
+              <text x="14" y="64" fontSize="10" fill="#52525b">{zh ? '定位动态避障响应滞后根因：' : 'Dynamic-obstacle failure root:'}</text>
+              <text x="14" y="83" fontSize="9.5" fontWeight="600" fill="#0f766e">{zh ? '移动目标占据地图更新延迟' : 'Moving-object map update lag'}</text>
             </g>
 
-            <line x1="808" y1="102" x2="838" y2="102" stroke="#5eead4" strokeWidth="1.4" markerEnd="url(#st-arr-t)" />
+            <line x1="808" y1="102" x2="838" y2="102" stroke="#18181b" strokeWidth="1.3" markerEnd="url(#st-arr-ink)" />
 
             <g className={`svg-node${selectedNode === 's4' ? ' svg-node-selected' : ''}`} transform="translate(844, 54)" onClick={() => setSelectedNode(selectedNode === 's4' ? null : 's4')}>
-              <rect width="204" height="96" rx="8" fill="#0d1726" stroke={selectedNode === 's4' ? '#38bdf8' : 'rgba(56,189,248,0.42)'} strokeWidth={selectedNode === 's4' ? '1.8' : '1.2'} />
+              <rect width="204" height="96" rx="5" fill="#14283e" stroke={selectedNode === 's4' ? '#0e7490' : '#14283e'} strokeWidth={selectedNode === 's4' ? '2' : '1'} />
               <text x="14" y="24" fontSize="11.5" fontWeight="600" fill="#ffffff">04 · {stNodes.s4.title}</text>
               <text x="14" y="46" fontSize="10.5" fill="#cbd5e1">{zh ? '实机巡航闭环与步态验证' : 'On-robot velocity & gait checks'}</text>
               <text x="14" y="64" fontSize="10" fill="#94a3b8">{zh ? '归档陌生密集障碍 OOD 边界' : 'Cataloged dense OOD limits'}</text>
-              <text x="14" y="83" fontSize="9.5" fill="#67e8f9">{zh ? '启发转向三维结构世界表征' : 'Motivated 3D world structure'}</text>
+              <text x="14" y="83" fontSize="9.5" fill="#6ce5d1">{zh ? '启发转向三维结构世界表征' : 'Motivated 3D world structure'}</text>
             </g>
 
             <path
               className="svg-flow-dash"
               d="M 946 150 L 946 190 L 417 190 L 417 154"
               fill="none"
-              stroke="#5eead4"
+              stroke="#0f766e"
               strokeWidth="1.4"
               strokeDasharray="6 4"
-              markerEnd="url(#st-arr-t)"
+              markerEnd="url(#st-arr-teal)"
             />
-            <text x="682" y="185" textAnchor="middle" fontSize="10" fontWeight="500" fill="#5eead4">
+            <rect x="526" y="180" width="312" height="18" rx="9" fill="#fafafa" />
+            <text x="682" y="193" textAnchor="middle" fontSize="10" fontWeight="500" fill="#0f766e">
               {zh ? '外场实机失效归因反哺仿真奖励与时延配置' : 'Field failure triage refines sim rewards & latency'}
             </text>
           </g>
 
           <g style={{ opacity: opB, transition: 'opacity 0.25s ease' }} className={`svg-node${selectedNode === 's5' ? ' svg-node-selected' : ''}`} onClick={() => setSelectedNode(selectedNode === 's5' ? null : 's5')}>
-            <rect x="14" y="232" width="1052" height="108" rx="10" fill="rgba(20,184,166,0.03)" stroke={selectedNode === 's5' ? '#5eead4' : 'rgba(94,234,212,0.22)'} strokeWidth={selectedNode === 's5' ? '1.6' : '1'} />
-            <text x="32" y="256" fontSize="10" fontWeight="600" letterSpacing="0.08em" fill="#5eead4">
+            <rect x="14" y="232" width="1052" height="108" rx="6" fill="#f8fafc" stroke={selectedNode === 's5' ? '#0f766e' : '#e2e8f0'} strokeWidth={selectedNode === 's5' ? '1.6' : '1'} />
+            <text x="32" y="256" fontSize="10" fontWeight="600" letterSpacing="0.08em" fill="#64748b">
               {zh ? 'STREAM B · 面向人形机器人导航的第一视角（EGOCENTRIC）视频数据预研' : 'STREAM B · EGOCENTRIC VIDEO-TO-NAVIGATION DATA PIPELINE (HUMANOID R&D)'}
             </text>
 
             <g transform="translate(32, 268)">
-              <rect width="292" height="56" rx="7" fill="#0d1320" stroke="rgba(148,163,184,0.26)" />
-              <text x="14" y="23" fontSize="11" fontWeight="600" fill="#f8fafc">{zh ? '手持相机与第一视角人类行走视频' : 'Handheld & First-Person Walking Videos'}</text>
-              <text x="14" y="42" fontSize="10" fill="#94a3b8">{zh ? '非结构化真实室内外视觉序列' : 'Unstructured indoor/outdoor visual sequences'}</text>
+              <rect width="292" height="56" rx="5" fill="#ffffff" stroke="#d4d4d8" />
+              <text x="14" y="23" fontSize="11" fontWeight="600" fill="#0a0a0a">{zh ? '手持相机与第一视角人类行走视频' : 'Handheld & First-Person Walking Videos'}</text>
+              <text x="14" y="42" fontSize="10" fill="#52525b">{zh ? '非结构化真实室内外视觉序列' : 'Unstructured indoor/outdoor visual sequences'}</text>
             </g>
 
-            <line x1="324" y1="296" x2="372" y2="296" stroke="#38bdf8" strokeWidth="1.4" markerEnd="url(#st-arr-c)" />
+            <line x1="324" y1="296" x2="372" y2="296" stroke="#18181b" strokeWidth="1.3" markerEnd="url(#st-arr-ink)" />
 
             <g transform="translate(378, 268)">
-              <rect width="322" height="56" rx="7" fill="#0d1320" stroke="rgba(148,163,184,0.26)" />
-              <text x="14" y="23" fontSize="11" fontWeight="600" fill="#f8fafc">{zh ? 'VGGT 三维空间提取 + DINO 视觉特征' : 'VGGT 3D Geometry + DINO Feature Extraction'}</text>
-              <text x="14" y="42" fontSize="10" fill="#94a3b8">{zh ? '批处理恢复相机位姿、局部深度与几何线索' : 'Batch camera-pose, depth & spatial structure recovery'}</text>
+              <rect width="322" height="56" rx="5" fill="#ffffff" stroke="#d4d4d8" />
+              <text x="14" y="23" fontSize="11" fontWeight="600" fill="#0a0a0a">{zh ? 'VGGT 三维空间提取 + DINO 视觉特征' : 'VGGT 3D Geometry + DINO Feature Extraction'}</text>
+              <text x="14" y="42" fontSize="10" fill="#52525b">{zh ? '批处理恢复相机位姿、局部深度与几何线索' : 'Batch camera-pose, depth & spatial structure recovery'}</text>
             </g>
 
-            <line x1="700" y1="296" x2="748" y2="296" stroke="#5eead4" strokeWidth="1.4" markerEnd="url(#st-arr-t)" />
+            <line x1="700" y1="296" x2="748" y2="296" stroke="#0f766e" strokeWidth="1.3" markerEnd="url(#st-arr-teal)" />
 
             <g transform="translate(754, 268)">
-              <rect width="294" height="56" rx="7" fill="#081c24" stroke="rgba(94,234,212,0.45)" />
-              <text x="14" y="23" fontSize="11" fontWeight="600" fill="#99f6e4">{zh ? '具身视觉导航轨迹与速度生成原型' : 'Navigation Trajectory & Velocity Supervision'}</text>
-              <text x="14" y="42" fontSize="10" fill="#cbd5e1">{zh ? '探索扩散策略由视觉序列生成连续运动指令' : 'Prototype pipeline for humanoid visual navigation'}</text>
+              <rect width="294" height="56" rx="5" fill="#ffffff" stroke="#0f766e" strokeWidth="1.2" />
+              <text x="14" y="23" fontSize="11" fontWeight="600" fill="#0f766e">{zh ? '具身视觉导航轨迹与速度生成原型' : 'Navigation Trajectory & Velocity Supervision'}</text>
+              <text x="14" y="42" fontSize="10" fill="#52525b">{zh ? '探索扩散策略由视觉序列生成连续运动指令' : 'Prototype pipeline for humanoid visual navigation'}</text>
             </g>
           </g>
         </svg>
@@ -474,8 +466,8 @@ export default function ExperienceDiagram({ slug, language }) {
         ) : (
           <p className="arch-inspector-hint">
             {zh
-              ? '💡 提示：点击上方任意环节（01–04 或 Stream B）查看仿真迁移、外场排障与数据预研细节。'
-              : '💡 Tip: Click any stage (01–04 or Stream B) above to view engineering and field-triage notes.'}
+              ? '点击上方任意环节（01–04 或 Stream B）查看仿真迁移、外场排障与数据预研细节。'
+              : 'Click any stage (01–04 or Stream B) above to view engineering and field-triage notes.'}
           </p>
         )}
       </div>

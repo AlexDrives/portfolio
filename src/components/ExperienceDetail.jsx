@@ -1,6 +1,6 @@
 import { motion } from 'motion/react'
-import { ShieldAlert, ArrowLeft, ArrowRight } from 'lucide-react'
 import ExperienceDiagram from './ExperienceDiagram'
+import { RevealHeading, ScrollReadingText } from './RevealText'
 
 const ease = [0.16, 1, 0.3, 1]
 
@@ -16,12 +16,10 @@ export default function ExperienceDetail({ slug, onHome, t, language }) {
   if (!detail) {
     return (
       <main className="detail-page">
-        <div className="detail-band detail-band-dark detail-hero-band">
+        <div className="detail-band detail-band-white detail-hero-band">
           <div className="detail-inner">
-            <button className="back-link back-link-dark" onClick={() => onHome({ restorePosition: true })}>
-              <ArrowLeft size={14} /> {t.detail.backHome}
-            </button>
-            <h1 style={{ marginTop: 32, color: '#fff' }}>{t.detail.notFound}</h1>
+            <button className="back-link" onClick={() => onHome({ restorePosition: true })}>← {t.detail.backHome}</button>
+            <h1 style={{ marginTop: 32 }}>{t.detail.notFound}</h1>
           </div>
         </div>
       </main>
@@ -32,22 +30,20 @@ export default function ExperienceDetail({ slug, onHome, t, language }) {
 
   return (
     <main className="detail-page">
-      {/* Band 1: Obsidian Architectural Case-Study Hero */}
-      <div className="detail-band detail-band-dark detail-hero-band">
-        <div className="detail-hero-grid" aria-hidden="true" />
-        <div className="detail-hero-glow" aria-hidden="true" />
+      {/* Band 1: Crisp White Editorial Case-Study Header */}
+      <div className="detail-band detail-band-white detail-hero-band">
         <div className="detail-inner">
           <div className="detail-topbar">
             <motion.button
-              className="back-link back-link-dark"
+              className="back-link"
               onClick={() => onHome({ restorePosition: true })}
               initial={{ opacity: 0, x: -6 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: .45, ease }}
             >
-              <ArrowLeft size={14} /> {t.detail.back}
+              ← {t.detail.back}
             </motion.button>
-            <div className="detail-switcher detail-switcher-dark" role="navigation" aria-label={t.detail.switchCase}>
+            <div className="detail-switcher" role="navigation" aria-label={t.detail.switchCase}>
               <a
                 href="#experience/abb"
                 className={normalizedSlug === 'abb' ? 'active' : ''}
@@ -63,38 +59,36 @@ export default function ExperienceDetail({ slug, onHome, t, language }) {
             </div>
           </div>
 
-          <motion.header
-            className="detail-header"
-            initial={{ y: 16, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: .65, delay: .04, ease }}
-          >
-            <p className="section-kicker">{detail.eyebrow}</p>
+          <header className="detail-header">
+            <motion.p className="section-kicker" initial={{ y: 8, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: .45, ease }}>
+              {detail.eyebrow}
+            </motion.p>
             <div className="detail-title-row">
               <div>
                 <p className="detail-org">{detail.organization} <span>·</span> {detail.date}</p>
-                <h1>{detail.title}</h1>
+                <RevealHeading as="h1" text={detail.title} delay={0.06} immediate />
               </div>
-              <div className="detail-tags tags tags-dark">
+              <div className="detail-tags tags">
                 {detail.tags.map((tag) => <span key={tag}>{tag}</span>)}
               </div>
             </div>
-            <p className="detail-lead">{detail.lead}</p>
-            <p className="detail-exec-summary">{detail.summary}</p>
-          </motion.header>
+            <motion.p className="detail-lead" initial={{ y: 12, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: .55, delay: .14, ease }}>
+              {detail.lead}
+            </motion.p>
+            <motion.p className="detail-exec-summary" initial={{ y: 12, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: .55, delay: .2, ease }}>
+              {detail.summary}
+            </motion.p>
+          </header>
 
           {detail.confidentialityNotice && (
             <motion.aside
               className="confidentiality-callout"
-              initial={{ y: 12, opacity: 0 }}
+              initial={{ y: 10, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
-              transition={{ duration: .55, delay: .08, ease }}
+              transition={{ duration: .5, delay: .22, ease }}
             >
               <div className="confidentiality-head">
-                <span className="confidentiality-title">
-                  <ShieldAlert size={14} />
-                  {detail.confidentialityNotice.kicker}
-                </span>
+                <span className="section-kicker">{detail.confidentialityNotice.kicker}</span>
                 <span className="confidentiality-badge">{detail.confidentialityNotice.badge}</span>
               </div>
               <p>{detail.confidentialityNotice.body}</p>
@@ -103,10 +97,10 @@ export default function ExperienceDetail({ slug, onHome, t, language }) {
 
           {detail.facts && (
             <motion.div
-              className="detail-facts-grid detail-facts-dark"
-              initial={{ y: 14, opacity: 0 }}
+              className="detail-facts-grid"
+              initial={{ y: 12, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
-              transition={{ duration: .6, delay: .12, ease }}
+              transition={{ duration: .55, delay: .26, ease }}
             >
               {detail.facts.map(([label, value]) => (
                 <div className="detail-fact-cell" key={label}>
@@ -123,9 +117,10 @@ export default function ExperienceDetail({ slug, onHome, t, language }) {
       <div className="detail-band detail-band-gray">
         <div className="detail-inner">
           <motion.div
-            initial={{ y: 18, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: .65, delay: .16, ease }}
+            initial={{ y: 14, opacity: 0 }}
+            whileInView={{ y: 0, opacity: 1 }}
+            viewport={{ once: true, amount: .15 }}
+            transition={{ duration: .55, ease }}
           >
             <ExperienceDiagram slug={normalizedSlug} language={language} />
           </motion.div>
@@ -134,22 +129,34 @@ export default function ExperienceDetail({ slug, onHome, t, language }) {
             <section className="detail-spec-block">
               <div className="detail-subhead">
                 <span className="section-kicker">{detail.specKicker}</span>
-                <h2>{detail.specTitle}</h2>
+                <RevealHeading text={detail.specTitle} />
               </div>
 
               {detail.formulaBlock && (
-                <div className="formula-callout">
+                <motion.div
+                  className="formula-callout"
+                  initial={{ y: 12, opacity: 0 }}
+                  whileInView={{ y: 0, opacity: 1 }}
+                  viewport={{ once: true, amount: .2 }}
+                  transition={{ duration: .5, ease }}
+                >
                   <div className="formula-eq-box">
                     <span>{detail.formulaBlock.label}</span>
                     <code>{detail.formulaBlock.equation}</code>
                     <small>{detail.formulaBlock.subEquation}</small>
                   </div>
                   <p>{detail.formulaBlock.explanation}</p>
-                </div>
+                </motion.div>
               )}
 
               {detail.specTable && (
-                <div className="spec-table-wrap">
+                <motion.div
+                  className="spec-table-wrap"
+                  initial={{ y: 12, opacity: 0 }}
+                  whileInView={{ y: 0, opacity: 1 }}
+                  viewport={{ once: true, amount: .15 }}
+                  transition={{ duration: .5, ease }}
+                >
                   <table className="spec-table">
                     <thead>
                       <tr>
@@ -168,7 +175,7 @@ export default function ExperienceDetail({ slug, onHome, t, language }) {
                       ))}
                     </tbody>
                   </table>
-                </div>
+                </motion.div>
               )}
             </section>
           )}
@@ -180,7 +187,7 @@ export default function ExperienceDetail({ slug, onHome, t, language }) {
         <div className="detail-inner">
           <div className="detail-subhead">
             <span className="section-kicker">{t.detail.modulesKicker}</span>
-            <h2>{detail.modulesTitle}</h2>
+            <RevealHeading text={detail.modulesTitle} />
           </div>
           <div className="detail-modules-grid">
             {detail.sections.map((section, i) => (
@@ -188,12 +195,12 @@ export default function ExperienceDetail({ slug, onHome, t, language }) {
                 className="detail-module-card spotlight-card"
                 key={section.label}
                 onMouseMove={trackSpotlight}
-                initial={{ y: 18, opacity: 0 }}
+                initial={{ y: 14, opacity: 0 }}
                 whileInView={{ y: 0, opacity: 1 }}
                 viewport={{ once: true, amount: .15 }}
-                transition={{ duration: .6, delay: i * .05 }}
+                transition={{ duration: .5, delay: i * .05, ease }}
               >
-                <span className="module-step-pill">{section.label}</span>
+                <span className="section-kicker">{section.label}</span>
                 <h3>{section.title}</h3>
                 <p>{section.body}</p>
                 {section.takeaway && <div className="module-takeaway">{section.takeaway}</div>}
@@ -209,30 +216,33 @@ export default function ExperienceDetail({ slug, onHome, t, language }) {
           {detail.trajectoryNote && (
             <div className="trajectory-bridge">
               <span className="section-kicker">{detail.trajectoryNote.kicker}</span>
-              <p>{detail.trajectoryNote.body}</p>
+              <ScrollReadingText text={detail.trajectoryNote.body} />
             </div>
           )}
 
           <section className="detail-boundaries">
             <p className="section-kicker">{t.detail.boundariesKicker}</p>
-            <h2>{t.detail.boundariesTitle}</h2>
+            <RevealHeading text={t.detail.boundariesTitle} />
             <div>
               {detail.boundaries.map((item, i) => (
-                <div className="boundary-card" key={item.title || item}>
+                <motion.div
+                  className="boundary-card"
+                  key={item.title || item}
+                  initial={{ y: 12, opacity: 0 }}
+                  whileInView={{ y: 0, opacity: 1 }}
+                  viewport={{ once: true, amount: .2 }}
+                  transition={{ duration: .48, delay: i * .06, ease }}
+                >
                   <span>0{i + 1} {item.title ? `· ${item.title}` : ''}</span>
                   <p>{item.body || item}</p>
-                </div>
+                </motion.div>
               ))}
             </div>
           </section>
 
           <div className="detail-footer">
-            <button className="back-link" onClick={() => onHome({ restorePosition: true })}>
-              <ArrowLeft size={14} /> {t.detail.return}
-            </button>
-            <a className="detail-next" href={nextHref}>
-              {t.detail.viewOther} {detail.other} <ArrowRight size={14} />
-            </a>
+            <button className="back-link" onClick={() => onHome({ restorePosition: true })}>← {t.detail.return}</button>
+            <a className="detail-next" href={nextHref}>{t.detail.viewOther} {detail.other} <span>→</span></a>
           </div>
         </div>
       </div>

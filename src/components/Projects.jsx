@@ -1,21 +1,26 @@
 import { motion } from 'motion/react'
 import ProjectCard from './ProjectCard'
+import { RevealHeading } from './RevealText'
+
+const EASE = [0.16, 1, 0.3, 1]
 
 export default function Projects({ t, onOpenProject }) {
   return (
     <section id="projects" className="section projects-section">
-      <motion.div
-        className="section-intro split"
-        initial={{ y: 24, opacity: 0 }}
-        whileInView={{ y: 0, opacity: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: .8 }}
-      >
+      <div className="section-intro split">
         <div>
-          <p className="section-kicker">{t.projects.kicker}</p>
-          <h2>{t.projects.heading}</h2>
+          <motion.p className="section-kicker" initial={{ y: 10, opacity: 0 }} whileInView={{ y: 0, opacity: 1 }} viewport={{ once: true, amount: .3 }} transition={{ duration: .45, ease: EASE }}>
+            {t.projects.kicker}
+          </motion.p>
+          <RevealHeading text={t.projects.heading} />
         </div>
-        <div className="projects-head-links">
+        <motion.div
+          className="projects-head-links"
+          initial={{ y: 12, opacity: 0 }}
+          whileInView={{ y: 0, opacity: 1 }}
+          viewport={{ once: true, amount: .3 }}
+          transition={{ duration: .5, delay: .1, ease: EASE }}
+        >
           <a
             className="github-link"
             href="https://alexdrives.github.io/"
@@ -32,8 +37,8 @@ export default function Projects({ t, onOpenProject }) {
           >
             {t.projects.github} <span>↗</span>
           </a>
-        </div>
-      </motion.div>
+        </motion.div>
+      </div>
       <div className="projects-grid">
         {t.projects.items.map((project, i) => (
           <ProjectCard project={project} index={i} key={project.title} t={t} onOpenProject={onOpenProject} />
